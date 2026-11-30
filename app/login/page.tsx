@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { toast } from "sonner";
 import { Mail, Lock, LogIn, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -49,8 +50,14 @@ export default function LoginPage() {
 
       <div className="w-full max-w-md glass-strong rounded-3xl p-8 shadow-[0_0_60px_rgba(59,130,246,0.15)] animate-fade-in-up">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl mx-auto bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center font-bold text-2xl text-white mb-4 shadow-[0_0_30px_rgba(59,130,246,0.5)]">
-            {SITE.initials}
+          {/* Logo Gambar Login */}
+          <div className="relative w-16 h-16 rounded-2xl mx-auto mb-4 shadow-[0_0_30px_rgba(59,130,246,0.5)] overflow-hidden">
+            <Image 
+              src="/logo.png" 
+              alt="Logo Griya Ilmu" 
+              fill 
+              className="object-cover" 
+            />
           </div>
           <h1 className="text-2xl font-bold text-white mb-1">Login Admin</h1>
           <p className="text-sm text-slate-400">{SITE.name}</p>

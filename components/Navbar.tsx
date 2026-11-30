@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Menu, X, Sparkles } from "lucide-react";
 import { SITE, waLink } from "@/lib/config";
@@ -32,8 +33,14 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center font-bold text-sm text-white shadow-[0_0_20px_rgba(59,130,246,0.5)] group-hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] transition-all duration-300">
-            {SITE.initials}
+          {/* Logo Gambar */}
+          <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(59,130,246,0.5)] group-hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] transition-all duration-300">
+            <Image 
+              src="/logo.png" 
+              alt="Logo Griya Ilmu" 
+              fill 
+              className="object-cover" 
+            />
           </div>
           <span className="font-semibold text-lg text-white">{SITE.name}</span>
         </Link>

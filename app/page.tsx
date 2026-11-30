@@ -1,10 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   BookOpen,
   Users,
   Home,
   Sparkles,
-  CheckCircle2,
   ArrowRight,
   MessageCircle,
 } from "lucide-react";
@@ -69,10 +69,19 @@ export default function HomePage() {
           <div className="hidden md:flex justify-center">
             <div className="relative w-80 h-80 animate-float">
               <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-blue-500/30 to-cyan-500/30 blur-2xl" />
-              <div className="relative glass-strong rounded-[2.5rem] w-full h-full flex flex-col items-center justify-center gap-4 p-8">
-                <div className="text-7xl font-bold gradient-text">
-                  {SITE.initials}
+              
+              <div className="relative glass-strong rounded-[2.5rem] w-full h-full flex flex-col items-center justify-center gap-5 p-8">
+                
+                {/* Logo Gambar di Hero Section */}
+                <div className="relative w-32 h-32 rounded-3xl overflow-hidden shadow-[0_0_30px_rgba(59,130,246,0.6)]">
+                  <Image 
+                    src="/logo.png" 
+                    alt="Logo Griya Ilmu" 
+                    fill 
+                    className="object-cover" 
+                  />
                 </div>
+
                 <p className="text-sm text-slate-300 text-center leading-relaxed">
                   Ruang belajar yang nyaman,
                   <br />

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
@@ -72,8 +73,14 @@ export default function AdminSidebar() {
       >
         <div className="p-6 border-b border-white/10 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center font-bold text-sm text-white shadow-[0_0_20px_rgba(59,130,246,0.5)] group-hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] transition-all">
-              {SITE.initials}
+            {/* Logo Gambar Sidebar */}
+            <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(59,130,246,0.5)] group-hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] transition-all">
+              <Image 
+                src="/logo.png" 
+                alt="Logo Griya Ilmu" 
+                fill 
+                className="object-cover" 
+              />
             </div>
             <div>
               <div className="font-semibold text-white text-sm">{SITE.name}</div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SITE, waLink } from "@/lib/config";
 import { Mail, MapPin, MessageCircle, Clock } from "lucide-react";
 
@@ -7,8 +8,14 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-16 grid gap-10 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center font-bold text-sm text-white shadow-[0_0_20px_rgba(59,130,246,0.4)]">
-              {SITE.initials}
+            {/* Logo Gambar Footer */}
+            <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(59,130,246,0.5)]">
+              <Image 
+                src="/logo.png" 
+                alt="Logo Griya Ilmu" 
+                fill 
+                className="object-cover" 
+              />
             </div>
             <span className="font-semibold text-lg text-white">{SITE.name}</span>
           </div>
