@@ -15,17 +15,21 @@ import {
   Menu,
   X,
   Home,
+  UserPlus,
+  Image as ImageIcon,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { SITE } from "@/lib/config";
 
 const NAV = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { label: "Pendaftar", href: "/admin/registrations", icon: UserPlus },
   { label: "Siswa", href: "/admin/students", icon: Users },
   { label: "Pengajar", href: "/admin/teachers", icon: GraduationCap },
   { label: "Kelas", href: "/admin/classes", icon: BookOpen },
   { label: "Pembayaran", href: "/admin/payments", icon: Wallet },
   { label: "Laporan", href: "/admin/reports", icon: BarChart3 },
+  { label: "Galeri", href: "/admin/gallery", icon: ImageIcon },
 ];
 
 export default function AdminSidebar() {
@@ -73,7 +77,6 @@ export default function AdminSidebar() {
       >
         <div className="p-6 border-b border-white/10 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5 group">
-            {/* Logo Gambar Sidebar */}
             <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(59,130,246,0.5)] group-hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] transition-all">
               <Image 
                 src="/logo.png" 

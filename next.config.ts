@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Konfigurasi Next.js Anda bisa ditambahkan di sini nanti
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "ujkkipzclrfkwifnzqdl.supabase.co",
+        port: "",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
+  },
 };
 
 export default nextConfig;
