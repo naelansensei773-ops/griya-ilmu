@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Users, Clock, MapPin, Edit, Trash2, Power, BookOpen } from "lucide-react";
+import { Users, Clock, MapPin, Edit, Trash2, Power, BookOpen, Settings } from "lucide-react";
 import type { ClassItem } from "@/lib/types/class";
 import { formatRupiah } from "@/lib/utils/format";
 
@@ -40,7 +41,12 @@ export default function ClassCard({ item, onEdit, onDelete, onToggleActive }: Pr
               </span>
             )}
           </div>
-          <h3 className="font-semibold text-white">{item.name}</h3>
+          <Link
+            href={`/admin/classes/${item.id}`}
+            className="font-semibold text-white hover:text-blue-300 transition-colors"
+          >
+            {item.name}
+          </Link>
           <p className="text-xs text-blue-300 mt-0.5 flex items-center gap-1">
             <BookOpen size={12} /> {subjects}
           </p>
@@ -71,12 +77,18 @@ export default function ClassCard({ item, onEdit, onDelete, onToggleActive }: Pr
         {item.teacher?.name && <span>{item.teacher.name}</span>}
       </div>
 
-      <div className="flex gap-2 pt-2 border-t border-white/10">
-        <button onClick={onEdit} className="flex-1 text-xs px-3 py-1.5 rounded-lg btn-glass flex items-center justify-center gap-1">
-          <Edit size={12} /> Edit
+      <div className="flex gap-2 pt-3 border-t border-white/10">
+        <Link
+          href={`/admin/classes/${item.id}`}
+          className="flex-1 text-xs px-3 py-1.5 rounded-lg bg-blue-500/15 text-blue-300 hover:bg-blue-500/25 border border-blue-500/30 flex items-center justify-center gap-1 font-medium"
+        >
+          <Settings size={12} /> Kelola
+        </Link>
+        <button onClick={onEdit} className="text-xs px-3 py-1.5 rounded-lg btn-glass flex items-center justify-center gap-1">
+          <Edit size={12} />
         </button>
-        <button onClick={onToggleActive} className="flex-1 text-xs px-3 py-1.5 rounded-lg btn-glass flex items-center justify-center gap-1">
-          <Power size={12} /> {item.is_active ? "Nonaktifkan" : "Aktifkan"}
+        <button onClick={onToggleActive} className="text-xs px-3 py-1.5 rounded-lg btn-glass flex items-center justify-center gap-1">
+          <Power size={12} />
         </button>
         <button onClick={onDelete} className="text-xs px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30 flex items-center justify-center gap-1">
           <Trash2 size={12} />
