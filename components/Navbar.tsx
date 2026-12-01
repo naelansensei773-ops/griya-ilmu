@@ -28,87 +28,93 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "glass-strong border-b border-white/10 backdrop-blur-2xl"
-          : "bg-transparent"
+        scrolled ? "py-2" : "py-3"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(59,130,246,0.5)] group-hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] transition-all duration-300">
-            <Image src="/logo.png" alt="Logo" fill className="object-cover" />
-          </div>
-          <span className="font-semibold text-lg text-white">{SITE.name}</span>
-        </Link>
+      <div
+        className={`max-w-7xl mx-auto px-4 sm:px-6 transition-all duration-500 ${
+          scrolled ? "clay-strong py-2" : "py-3"
+        }`}
+      >
+        <div className="flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="relative w-10 h-10 rounded-2xl overflow-hidden shadow-[4px_4px_10px_rgba(174,186,214,0.5),-4px_-4px_10px_rgba(255,255,255,0.9)] group-hover:scale-105 transition-transform duration-300">
+              <Image src="/logo.png" alt="Logo" fill className="object-cover" />
+            </div>
+            <span className="font-bold text-lg text-slate-800">{SITE.name}</span>
+          </Link>
 
-        <nav className="hidden md:flex items-center gap-6">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-slate-300 hover:text-white transition-colors relative group"
-            >
-              {item.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-cyan-400 group-hover:w-full transition-all duration-300" />
-            </Link>
-          ))}
-          
-          <div className="flex items-center gap-3 ml-4">
-            <Link
-              href="/daftar"
-              className="px-4 py-2 rounded-xl btn-glass text-sm font-medium"
-            >
-              Daftar Online
-            </Link>
-            <a
-              href={waLink(`Halo ${SITE.name}, saya ingin bertanya.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl btn-primary text-sm flex items-center gap-2"
-            >
-              <Sparkles size={16} />
-              Hubungi Kami
-            </a>
-          </div>
-        </nav>
+          <nav className="hidden md:flex items-center gap-1">
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-white/60 transition-all duration-300"
+              >
+                {item.label}
+              </Link>
+            ))}
 
-        <button
-          className="md:hidden p-2 rounded-lg text-white glass"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+            <div className="flex items-center gap-2 ml-3 pl-3 border-l border-slate-300/50">
+              <Link
+                href="/daftar"
+                className="px-4 py-2 rounded-xl btn-glass text-sm font-medium"
+              >
+                Daftar Online
+              </Link>
+              <a
+                href={waLink(`Halo ${SITE.name}, saya ingin bertanya.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-xl btn-primary text-sm flex items-center gap-2"
+              >
+                <Sparkles size={16} />
+                Hubungi Kami
+              </a>
+            </div>
+          </nav>
+
+          <button
+            className="md:hidden p-2.5 rounded-2xl clay text-slate-700"
+            onClick={() => setOpen(!open)}
+            aria-label="Menu"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <div className="md:hidden glass-strong border-t border-white/10">
-          <div className="px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden max-w-7xl mx-auto px-4 mt-2">
+          <div className="clay-strong p-5 flex flex-col gap-3">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="text-sm text-slate-300 hover:text-white"
+                className="text-sm font-medium text-slate-600 hover:text-indigo-600 py-1.5"
               >
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/daftar"
-              onClick={() => setOpen(false)}
-              className="text-sm text-blue-300 font-semibold"
-            >
-              Daftar Online
-            </Link>
-            <a
-              href={waLink(`Halo ${SITE.name}, saya ingin bertanya.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl btn-primary text-sm text-center flex items-center justify-center gap-2"
-            >
-              <Sparkles size={16} />
-              Hubungi Kami
-            </a>
+            <div className="border-t border-slate-300/50 pt-3 flex flex-col gap-2">
+              <Link
+                href="/daftar"
+                onClick={() => setOpen(false)}
+                className="px-4 py-2.5 rounded-xl btn-glass text-sm text-center font-medium"
+              >
+                Daftar Online
+              </Link>
+              <a
+                href={waLink(`Halo ${SITE.name}, saya ingin bertanya.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl btn-primary text-sm text-center flex items-center justify-center gap-2"
+              >
+                <Sparkles size={16} />
+                Hubungi Kami
+              </a>
+            </div>
           </div>
         </div>
       )}
