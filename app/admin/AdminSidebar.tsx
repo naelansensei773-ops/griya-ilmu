@@ -18,6 +18,7 @@ import {
   UserPlus,
   Image as ImageIcon,
   UserCog,
+  CalendarCheck,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { SITE } from "@/lib/config";
@@ -29,6 +30,7 @@ const NAV = [
   { label: "Akun Ortu", href: "/admin/akun-ortu", icon: UserCog },
   { label: "Pengajar", href: "/admin/teachers", icon: GraduationCap },
   { label: "Kelas", href: "/admin/classes", icon: BookOpen },
+  { label: "Sesi & Absensi", href: "/admin/sessions", icon: CalendarCheck },
   { label: "Pembayaran", href: "/admin/payments", icon: Wallet },
   { label: "Laporan", href: "/admin/reports", icon: BarChart3 },
   { label: "Galeri", href: "/admin/gallery", icon: ImageIcon },
