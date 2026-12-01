@@ -7,46 +7,52 @@ const supabase = createClient();
 
 /**
  * Login ortu via nomor WA.
- * - Coba signIn dengan password yang diberikan.
- * - Jika gagal & password == default (griya + 4 digit), coba signUp sekali
- *   (akun mungkin belum dibuat admin).
+ * - Coba signIn dulu.
+ * - Jika gagal & password == default (griya + 4 digit), coba signUp sekali.
  */
 export async function loginParent(rawPhone: string, password: string): Promise<ParentSession> {
   const phone = normalizePhone(rawPhone);
   if (phone.length < 10) throw new Error("Nomor WA tidak valid");
   const email = phoneToDummyEmail(phone);
 
-  let { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  let userId: string | null = null;
 
-  if (error) {
+  const signIn = await supabase.auth.signInWithPassword({ email, password });
+  if (!signIn.error && signIn.data.user) {
+    userId = signIn.data.user.id;
+  } else {
     const defaultPwd = defaultParentPassword(phone);
     if (password === defaultPwd) {
-      // coba daftar otomatis
       const signUp = await supabase.auth.signUp({
         email,
         password: defaultPwd,
         options: { data: { phone, role: "parent" } },
       });
       if (signUp.error) throw new Error("Login gagal. Hubungi admin.");
-      if (signUp.data.session) {
-        data = signUp.data;
+
+      if (signUp.data.session && signUp.data.user) {
+        userId = signUp.data.user.id;
       } else {
-        // signUp tanpa session (email confirmation aktif) — coba signIn lagi
+        // signUp tanpa session — coba signIn ulang
         const retry = await supabase.auth.signInWithPassword({ email, password });
-        if (retry.error) throw new Error("Login gagal. Hubungi admin.");
-        data = retry.data;
+        if (retry.error || !retry.data.user) {
+          throw new Error("Login gagal. Hubungi admin.");
+        }
+        userId = retry.data.user.id;
       }
     } else {
       throw new Error("Nomor WA atau password salah");
     }
   }
 
-  if (!data.user) throw new Error("Login gagal");
+  if (!userId) throw new Error("Login gagal");
+
+  const { data: userData } = await supabase.auth.getUser();
   return {
-    user_id: data.user.id,
+    user_id: userId,
     email,
     phone,
-    name: (data.user.user_metadata?.name as string) ?? null,
+    name: (userData.user?.user_metadata?.name as string) ?? null,
   };
 }
 
@@ -75,7 +81,6 @@ export async function changeParentPassword(newPassword: string): Promise<void> {
 
 /**
  * Ambil semua anak berdasarkan parent_phone = nomor ortu (normalized).
- * Satu akun ortu → semua anak dengan nomor WA sama.
  */
 export async function getMyChildren(phone: string): Promise<ParentChild[]> {
   const normalized = normalizePhone(phone);
