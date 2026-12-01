@@ -36,12 +36,15 @@ export default function UpdateInvoiceModal({ payment, onClose, onSuccess }: Prop
 
   if (!payment) return null;
 
+  // ✅ Variabel lokal non-null agar TypeScript yakin payment bukan null
+  const inv = payment;
+
   const amt = Number(amount) || 0;
   const disc = Number(discount) || 0;
   const late = Number(lateFee) || 0;
   const total = netAmount(amt, disc, late);
-  const isLunas = payment.status === "lunas";
-  const amountChanged = amt !== Number(payment.amount);
+  const isLunas = inv.status === "lunas";
+  const amountChanged = amt !== Number(inv.amount);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -59,7 +62,7 @@ export default function UpdateInvoiceModal({ payment, onClose, onSuccess }: Prop
         late_fee: late,
         notes: notes.trim() || null,
       };
-      await updateInvoice(payment.id, payload);
+      await updateInvoice(inv.id, payload);
       toast.success("Tagihan diperbarui");
       onSuccess();
       onClose();
@@ -92,7 +95,7 @@ export default function UpdateInvoiceModal({ payment, onClose, onSuccess }: Prop
             </button>
           </div>
 
-          <div className="text-xs text-blue-300 font-mono mb-4">{payment.invoice_no}</div>
+          <div className="text-xs text-blue-300 font-mono mb-4">{inv.invoice_no}</div>
 
           {isLunas && (
             <div className="mb-4 text-sm text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-3 flex items-start gap-2">
