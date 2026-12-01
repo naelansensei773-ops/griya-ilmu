@@ -7,8 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { getCurrentParent, getMyChildren } from "@/lib/services/parentAuthService";
 import type { ParentChild, ChildPayment } from "@/lib/types/parent";
 import { formatRupiah, formatDate, formatPeriod, netAmount } from "@/lib/utils/format";
-// TODO: aktifkan kembali setelah prop InvoicePDF disesuaikan
-// import InvoicePDF from "@/components/InvoicePDF";
+import InvoicePDF from "@/components/InvoicePDF";
 import { waLink } from "@/lib/config";
 
 const STATUS_STYLE: Record<string, string> = {
@@ -142,11 +141,19 @@ export default function PembayaranPage() {
                   </div>
                 </div>
 
-                <div className="flex gap-2 mt-3 pt-3 border-t border-white/5">
-                  {/* TODO: ganti dengan <InvoicePDF ... /> setelah prop disesuaikan */}
-                  <span className="text-[11px] text-slate-500 italic">
-                    Tombol unduh invoice — segera hadir
-                  </span>
+                <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/5">
+                  <InvoicePDF
+                    invoiceNo={p.invoice_no ?? "-"}
+                    date={formatDate(p.payment_date)}
+                    studentName={activeChild?.name ?? "—"}
+                    parentName={activeChild?.parent_name ?? "—"}
+                    period={p.period ?? ""}
+                    amount={net}
+                    method={p.method ?? "Tunai"}
+                    status={p.status === "lunas" ? "lunas" : "tagihan"}
+                    dueDate={p.due_date ? formatDate(p.due_date) : undefined}
+                    notes={p.notes ?? undefined}
+                  />
                   {p.status === "tagihan" && (
                     <button onClick={() => waKonfirmasi(p)} className="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 border border-emerald-500/30 flex items-center gap-1">
                       <MessageCircle size={12} /> Konfirmasi via WA
