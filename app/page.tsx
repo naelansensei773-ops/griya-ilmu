@@ -7,6 +7,7 @@ import {
   Sparkles,
   ArrowRight,
   MessageCircle,
+  UserPlus,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -45,12 +46,20 @@ export default function HomePage() {
               {SITE.tagline}
             </p>
 
+            {/* CTA */}
             <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/daftar"
+                className="px-7 py-3.5 rounded-xl btn-primary font-medium text-center flex items-center justify-center gap-2"
+              >
+                <UserPlus size={18} />
+                Daftar Online
+              </Link>
               <a
                 href={waLink(`Halo ${SITE.name}, saya ingin mendaftar les.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-7 py-3.5 rounded-xl btn-primary font-medium text-center flex items-center justify-center gap-2"
+                className="px-7 py-3.5 rounded-xl btn-glass font-medium text-center flex items-center justify-center gap-2"
               >
                 <MessageCircle size={18} />
                 Daftar via WhatsApp
@@ -207,19 +216,28 @@ export default function HomePage() {
                 Siap Memulai Perjalanan Belajar?
               </h2>
               <p className="text-slate-300 mb-8 text-lg">
-                Hubungi kami untuk konsultasi gratis dan informasi pendaftaran.
+                Daftar online atau hubungi kami untuk konsultasi gratis.
               </p>
-              <a
-                href={waLink(
-                  `Halo ${SITE.name}, saya ingin bertanya tentang pendaftaran les.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl btn-primary font-semibold"
-              >
-                <MessageCircle size={20} />
-                Chat via WhatsApp
-              </a>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Link
+                  href="/daftar"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl btn-primary font-semibold"
+                >
+                  <UserPlus size={20} />
+                  Daftar Online
+                </Link>
+                <a
+                  href={waLink(
+                    `Halo ${SITE.name}, saya ingin bertanya tentang pendaftaran les.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl btn-glass font-semibold"
+                >
+                  <MessageCircle size={20} />
+                  Chat via WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -274,6 +292,17 @@ export default function HomePage() {
                 {SITE.address}
               </div>
             </div>
+          </div>
+
+          {/* CTA bawah section Kontak */}
+          <div className="mt-10 text-center">
+            <Link
+              href="/daftar"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl btn-primary font-semibold"
+            >
+              <UserPlus size={20} />
+              Daftar Sekarang
+            </Link>
           </div>
         </div>
       </section>
