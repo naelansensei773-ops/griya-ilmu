@@ -88,12 +88,12 @@ export default function RegistrationForm() {
     }
   }
 
-  const input = "w-full px-4 py-3 rounded-xl glass-input text-sm";
+  const input = "w-full px-4 py-3 rounded-xl clay-input text-sm";
 
   // ---------- STEP RENDER ----------
   if (step === "done") {
     return (
-      <div className="glass rounded-2xl p-8 text-center max-w-lg mx-auto">
+      <div className="clay rounded-2xl p-8 text-center max-w-lg mx-auto">
         <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mx-auto mb-4">
           <Check className="text-emerald-600" size={32} />
         </div>
@@ -112,7 +112,7 @@ export default function RegistrationForm() {
   }
 
   return (
-    <div className="glass rounded-2xl p-6 max-w-2xl mx-auto">
+    <div className="clay rounded-2xl p-6 max-w-2xl mx-auto">
       <StepHeader step={step} />
 
       {/* STEP 1: TIPE */}
@@ -123,7 +123,7 @@ export default function RegistrationForm() {
             <button
               key={t}
               onClick={() => { setRegistrationType(t); setStep("jenjang"); }}
-              className="w-full text-left p-4 rounded-xl glass-input hover:border-blue-500/40 transition flex items-center justify-between"
+              className="w-full text-left p-4 rounded-xl clay-input hover:border-blue-500/40 transition flex items-center justify-between"
             >
               <div>
                 <p className="font-semibold text-slate-800 capitalize">{t}</p>
@@ -145,7 +145,7 @@ export default function RegistrationForm() {
             <button
               key={g}
               onClick={() => { setGradeLevel(g); setSelectedClassIds([]); setStep("kelas"); }}
-              className="w-full text-left p-4 rounded-xl glass-input hover:border-blue-500/40 transition flex items-center justify-between"
+              className="w-full text-left p-4 rounded-xl clay-input hover:border-blue-500/40 transition flex items-center justify-between"
             >
               <span className="font-semibold text-slate-800">{g}</span>
               <ChevronRight size={18} className="text-indigo-500" />
@@ -171,12 +171,12 @@ export default function RegistrationForm() {
                 const isBundle = (c.class_subjects?.length ?? 0) > 0;
                 const subjLabel = isBundle
                   ? c.class_subjects!.map((s) => s.subject).join(" + ")
-                  : c.subject ?? "â€”";
+                  : c.subject ?? "Ã¢â‚¬â€";
                 return (
                   <label
                     key={c.id}
                     className={`flex items-start gap-3 p-3 rounded-xl cursor-pointer border transition ${
-                      checked ? "bg-blue-500/10 border-blue-500/40" : "glass-input border-transparent"
+                      checked ? "bg-blue-500/10 border-blue-500/40" : "clay-input border-transparent"
                     }`}
                   >
                     <input type="checkbox" checked={checked} onChange={() => toggleClass(c.id)} className="mt-1 rounded" />
@@ -184,7 +184,7 @@ export default function RegistrationForm() {
                       <p className="text-sm font-medium text-slate-800">{c.name}</p>
                       <p className="text-xs text-indigo-600">{subjLabel}</p>
                       <p className="text-[11px] text-slate-500 mt-0.5">
-                        {c.day_of_week} â€¢ {c.start_time?.slice(0, 5)}â€“{c.end_time?.slice(0, 5)} â€¢ {c.room ?? "â€”"}
+                        {c.day_of_week} Ã¢â‚¬Â¢ {c.start_time?.slice(0, 5)}Ã¢â‚¬â€œ{c.end_time?.slice(0, 5)} Ã¢â‚¬Â¢ {c.room ?? "Ã¢â‚¬â€"}
                       </p>
                     </div>
                     <p className="text-sm font-semibold text-emerald-600 whitespace-nowrap">{formatRupiah(c.price)}</p>
@@ -226,7 +226,7 @@ export default function RegistrationForm() {
                   className={`px-3 py-1.5 rounded-lg text-xs border transition ${
                     preferredDays.includes(d)
                       ? "bg-blue-500/20 border-blue-500/40 text-indigo-600"
-                      : "glass-input border-transparent text-slate-500"
+                      : "clay-input border-transparent text-slate-500"
                   }`}
                 >{d}</button>
               ))}
@@ -235,11 +235,11 @@ export default function RegistrationForm() {
           <div>
             <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Jam favorit</label>
             <select className={input} value={preferredTime} onChange={(e) => setPreferredTime(e.target.value)}>
-              <option value="">â€” Fleksibel â€”</option>
-              <option value="pagi">Pagi (08:00â€“11:00)</option>
-              <option value="siang">Siang (13:00â€“15:00)</option>
-              <option value="sore">Sore (15:00â€“18:00)</option>
-              <option value="malam">Malam (18:00â€“20:00)</option>
+              <option value="">Ã¢â‚¬â€ Fleksibel Ã¢â‚¬â€</option>
+              <option value="pagi">Pagi (08:00Ã¢â‚¬â€œ11:00)</option>
+              <option value="siang">Siang (13:00Ã¢â‚¬â€œ15:00)</option>
+              <option value="sore">Sore (15:00Ã¢â‚¬â€œ18:00)</option>
+              <option value="malam">Malam (18:00Ã¢â‚¬â€œ20:00)</option>
             </select>
           </div>
           <div className="flex gap-2 pt-2">

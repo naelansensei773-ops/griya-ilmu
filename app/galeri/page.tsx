@@ -1,84 +1,71 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { createClient } from "@/lib/supabase/client";
+import { SITE } from "@/lib/config";
+import { ImageIcon } from "lucide-react";
 
-type GalleryItem = { id: string; title: string; image_url: string };
+type Gallery = {
+  id: string;
+  title: string;
+  image_url: string;
+  created_at: string;
+};
 
-export default function PublicGalleryPage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-[#050a14]" />}>
-      <GalleryContent />
-    </Suspense>
-  );
-}
-
-function GalleryContent() {
-  const supabase = createClient();
-  const [items, setItems] = useState<GalleryItem[]>([]);
+export default function GaleriPage() {
+  const [items, setItems] = useState<Gallery[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function load() {
+    (async () => {
+      const supabase = createClient();
       const { data } = await supabase
         .from("gallery")
         .select("*")
         .order("created_at", { ascending: false });
       setItems(data ?? []);
       setLoading(false);
-    }
-    load();
-  }, [supabase]);
+    })();
+  }, []);
 
   return (
     <>
       <Navbar />
-      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px]" />
-      </div>
-
-      <main className="pt-32 pb-24 px-6 min-h-screen">
-        <div className="max-w-6xl mx-auto">
-          <Link href="/" className="text-sm text-slate-400 hover:text-white mb-6 inline-flex items-center gap-1.5 transition-colors">
-            <ArrowLeft size={16} /> Kembali ke Beranda
-          </Link>
-
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold text-white mb-4">
-              Galeri <span className="gradient-text">Kegiatan</span>
-            </h1>
-            <p className="text-slate-400">Momen-momen hangat belajar di Griya Ilmu.</p>
-          </div>
-
-          {loading ? (
-            <div className="text-center text-slate-500">Memuat foto...</div>
-          ) : items.length === 0 ? (
-            <div className="text-center text-slate-500">Belum ada foto yang diupload.</div>
-          ) : (
-            <div className="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-4">
-              {items.map((item) => (
-                <div key={item.id} className="glass rounded-2xl overflow-hidden break-inside-avoid relative group">
-                  <div className="relative w-full" style={{ paddingBottom: "100%" }}>
-                    <Image
-                      src={item.image_url}
-                      alt={item.title || "Kegiatan"}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-10">
-                    <p className="text-white font-medium text-sm">{item.title}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+      <main className="pt-32 pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-extrabold text-slate-800 mb-3">
+            Galeri <span className="gradient-text">{SITE.name}</span>
+          </h1>
+          <p className="text-slate-600">Momen belajar dan kegiatan di bimbel kami.</p>
         </div>
+
+        {loading ? (
+          <div className="text-center py-16 text-slate-500">Memuat galeri...</div>
+        ) : items.length === 0 ? (
+          <div className="clay p-10 text-center text-slate-500">
+            <ImageIcon size={36} className="mx-auto mb-3 opacity-40" />
+            <p>Belum ada foto di galeri.</p>
+          </div>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
+            {items.map((g) => (
+              <div key={g.id} className="clay p-3 hover:-translate-y-1 transition-transform duration-300">
+                <div className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-inner">
+                  <Image
+                    src={g.image_url}
+                    alt={g.title}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <p className="mt-3 text-sm font-semibold text-slate-700 text-center">{g.title}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </main>
       <Footer />
     </>
