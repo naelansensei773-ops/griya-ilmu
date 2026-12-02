@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -59,7 +59,7 @@ export default function AdminSidebar() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2.5 rounded-xl glass-strong text-white no-print"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2.5 rounded-2xl clay text-slate-700 no-print"
         aria-label="Buka menu"
       >
         <Menu size={20} />
@@ -67,7 +67,7 @@ export default function AdminSidebar() {
 
       {open && (
         <div
-          className="lg:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+          className="lg:hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm"
           onClick={() => setOpen(false)}
         />
       )}
@@ -75,34 +75,29 @@ export default function AdminSidebar() {
       <aside
         className={`
           fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0
-          glass-strong border-r border-white/10
+          clay-strong
           flex flex-col no-print
           transform transition-transform duration-300 ease-out
           ${open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
         `}
       >
-        <div className="p-6 border-b border-white/10 flex items-center justify-between">
+        <div className="p-6 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5 group">
-            <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(59,130,246,0.5)] group-hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] transition-all">
-              <Image
-                src="/logo.png"
-                alt="Logo Griya Ilmu"
-                fill
-                className="object-cover"
-              />
+            <div className="relative w-10 h-10 rounded-2xl overflow-hidden shadow-[4px_4px_10px_rgba(174,186,214,0.5),-4px_-4px_10px_rgba(255,255,255,0.9)] group-hover:scale-105 transition-transform">
+              <Image src="/logo.png" alt="Logo Griya Ilmu" fill className="object-cover" />
             </div>
             <div>
-              <div className="font-semibold text-white text-sm">{SITE.name}</div>
-              <div className="text-[10px] text-blue-300/70 uppercase tracking-widest">
+              <div className="font-bold text-slate-800 text-sm">{SITE.name}</div>
+              <div className="text-[10px] text-indigo-500 uppercase tracking-widest font-semibold">
                 Admin
               </div>
             </div>
           </Link>
           <button
             onClick={() => setOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg hover:bg-white/10"
+            className="lg:hidden p-1.5 rounded-lg hover:bg-slate-200/60"
           >
-            <X size={18} className="text-white" />
+            <X size={18} className="text-slate-700" />
           </button>
         </div>
 
@@ -117,12 +112,12 @@ export default function AdminSidebar() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={`
-                    group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium
+                    group flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium
                     transition-all duration-200
                     ${
                       active
-                        ? "bg-gradient-to-r from-blue-500/20 to-cyan-500/10 text-white border border-blue-400/30 shadow-[0_0_20px_rgba(59,130,246,0.15)]"
-                        : "text-slate-400 hover:text-white hover:bg-white/5"
+                        ? "bg-gradient-to-br from-indigo-400 to-indigo-600 text-slate-800 shadow-[4px_4px_10px_rgba(99,102,241,0.4),-3px_-3px_8px_rgba(255,255,255,0.6)]"
+                        : "text-slate-600 hover:text-slate-800 hover:bg-slate-100/70"
                     }
                   `}
                 >
@@ -130,8 +125,8 @@ export default function AdminSidebar() {
                     size={18}
                     className={
                       active
-                        ? "text-blue-300"
-                        : "text-slate-500 group-hover:text-blue-300 transition-colors"
+                        ? "text-slate-800"
+                        : "text-slate-500 group-hover:text-indigo-500 transition-colors"
                     }
                   />
                   {item.label}
@@ -141,17 +136,17 @@ export default function AdminSidebar() {
           </div>
         </nav>
 
-        <div className="p-4 border-t border-white/10 space-y-1">
+        <div className="p-4 border-t border-slate-300/50 space-y-1">
           <Link
             href="/"
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all"
+            className="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium text-slate-600 hover:text-slate-800 hover:bg-slate-100/70 transition-all"
           >
             <Home size={18} className="text-slate-500" />
             Lihat Website
           </Link>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-red-300 hover:bg-red-500/10 transition-all"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-100/60 transition-all"
           >
             <LogOut size={18} className="text-slate-500" />
             Logout

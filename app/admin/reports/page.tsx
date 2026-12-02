@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -165,10 +165,10 @@ function ReportsContent() {
     <div>
       <div className="flex items-center justify-between mb-8 flex-wrap gap-3 no-print">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-1">
+          <h1 className="text-3xl font-bold text-slate-800 mb-1">
             Laporan & Rekap
           </h1>
-          <p className="text-slate-400 text-sm">
+          <p className="text-slate-500 text-sm">
             Rekap absensi & pembayaran seluruh siswa
           </p>
         </div>
@@ -191,24 +191,24 @@ function ReportsContent() {
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1 flex items-center gap-1.5">
-            <Users size={14} className="text-blue-400" /> Total Siswa
+          <div className="text-xs text-slate-500 mb-1 flex items-center gap-1.5">
+            <Users size={14} className="text-indigo-500" /> Total Siswa
           </div>
-          <div className="text-2xl font-bold text-white">
+          <div className="text-2xl font-bold text-slate-800">
             {stats.totalStudents}
           </div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1 flex items-center gap-1.5">
-            <TrendingUp size={14} className="text-emerald-400" /> Rata-rata
+          <div className="text-xs text-slate-500 mb-1 flex items-center gap-1.5">
+            <TrendingUp size={14} className="text-emerald-600" /> Rata-rata
             Kehadiran
           </div>
-          <div className="text-2xl font-bold text-emerald-400">
+          <div className="text-2xl font-bold text-emerald-600">
             {stats.avgPercentage}%
           </div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1 flex items-center gap-1.5">
+          <div className="text-xs text-slate-500 mb-1 flex items-center gap-1.5">
             <Wallet size={14} className="text-cyan-400" /> Total Terbayar
           </div>
           <div className="text-lg font-bold text-cyan-400">
@@ -216,7 +216,7 @@ function ReportsContent() {
           </div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1 flex items-center gap-1.5">
+          <div className="text-xs text-slate-500 mb-1 flex items-center gap-1.5">
             <AlertCircle size={14} className="text-orange-400" /> Total Tagihan
           </div>
           <div className="text-lg font-bold text-orange-400">
@@ -286,22 +286,22 @@ function ReportsContent() {
               {!loading &&
                 filtered.map((s) => (
                   <tr key={s.id}>
-                    <td className="p-4 text-sm font-medium text-white">
+                    <td className="p-4 text-sm font-medium text-slate-800">
                       {s.name}
                     </td>
-                    <td className="p-4 text-sm text-slate-400">
+                    <td className="p-4 text-sm text-slate-500">
                       {s.grade_level || "-"}
                     </td>
-                    <td className="p-4 text-sm text-center text-emerald-400 font-medium">
+                    <td className="p-4 text-sm text-center text-emerald-600 font-medium">
                       {s.hadir}
                     </td>
-                    <td className="p-4 text-sm text-center text-blue-400">
+                    <td className="p-4 text-sm text-center text-indigo-500">
                       {s.izin}
                     </td>
                     <td className="p-4 text-sm text-center text-yellow-400">
                       {s.sakit}
                     </td>
-                    <td className="p-4 text-sm text-center text-red-400">
+                    <td className="p-4 text-sm text-center text-rose-600">
                       {s.alfa}
                     </td>
                     <td className="p-4 text-sm text-center">
@@ -311,7 +311,7 @@ function ReportsContent() {
                             ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
                             : s.percentage >= 60
                             ? "bg-yellow-500/15 text-yellow-300 border border-yellow-500/30"
-                            : "bg-red-500/15 text-red-300 border border-red-500/30"
+                            : "bg-red-500/15 text-rose-600 border border-red-500/30"
                         }`}
                       >
                         {s.percentage}%
@@ -332,7 +332,7 @@ function ReportsContent() {
                     <td className="p-4 text-sm text-right no-print">
                       <Link
                         href={`/admin/reports/students/${s.id}`}
-                        className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 font-medium transition-colors"
+                        className="inline-flex items-center gap-1 text-indigo-500 hover:text-indigo-600 font-medium transition-colors"
                       >
                         Detail <ArrowRight size={12} />
                       </Link>
@@ -350,13 +350,13 @@ function ReportsContent() {
 function ReportsSkeleton() {
   return (
     <div className="animate-pulse space-y-4">
-      <div className="h-8 w-48 bg-white/10 rounded" />
+      <div className="h-8 w-48 bg-slate-100 rounded" />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-24 bg-white/5 rounded-2xl" />
+          <div key={i} className="h-24 bg-slate-100/60 rounded-2xl" />
         ))}
       </div>
-      <div className="h-64 bg-white/5 rounded-2xl" />
+      <div className="h-64 bg-slate-100/60 rounded-2xl" />
     </div>
   );
 }

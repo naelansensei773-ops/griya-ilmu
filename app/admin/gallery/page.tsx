@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
@@ -15,7 +15,7 @@ type GalleryItem = {
 
 export default function AdminGalleryPage() {
   return (
-    <Suspense fallback={<div className="p-6 text-slate-400">Memuat...</div>}>
+    <Suspense fallback={<div className="p-6 text-slate-500">Memuat...</div>}>
       <GalleryContent />
     </Suspense>
   );
@@ -101,12 +101,12 @@ function GalleryContent() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-1">Galeri Kegiatan</h1>
-        <p className="text-slate-400 text-sm">Kelola foto yang tampil di website publik</p>
+        <h1 className="text-3xl font-bold text-slate-800 mb-1">Galeri Kegiatan</h1>
+        <p className="text-slate-500 text-sm">Kelola foto yang tampil di website publik</p>
       </div>
 
       <div className="glass rounded-2xl p-6 mb-6">
-        <h2 className="font-semibold mb-4 text-white">Upload Foto Baru</h2>
+        <h2 className="font-semibold mb-4 text-slate-800">Upload Foto Baru</h2>
         <div className="flex flex-col sm:flex-row gap-3">
           <input
             type="text"
@@ -135,11 +135,11 @@ function GalleryContent() {
           {items.map((item) => (
             <div key={item.id} className="glass rounded-2xl overflow-hidden group relative aspect-square">
               <Image src={item.image_url} alt={item.title || "Galeri"} fill className="object-cover" />
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-4">
-                <p className="text-white text-sm font-medium line-clamp-2">{item.title}</p>
+              <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-4">
+                <p className="text-slate-800 text-sm font-medium line-clamp-2">{item.title}</p>
                 <button
                   onClick={() => handleDelete(item.id, item.image_url)}
-                  className="self-end bg-red-500/80 hover:bg-red-500 text-white p-2 rounded-lg transition-colors"
+                  className="self-end bg-red-500/80 hover:bg-red-500 text-slate-800 p-2 rounded-lg transition-colors"
                 >
                   <Trash2 size={16} />
                 </button>

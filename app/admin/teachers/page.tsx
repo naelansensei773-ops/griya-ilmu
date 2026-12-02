@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -106,22 +106,22 @@ export default function TeachersPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-1">Data Pengajar</h1>
-        <p className="text-slate-400 text-sm">
+        <h1 className="text-3xl font-bold text-slate-800 mb-1">Data Pengajar</h1>
+        <p className="text-slate-500 text-sm">
           {teachers.length} pengajar terdaftar
         </p>
       </div>
 
       <div className="glass rounded-2xl p-6 mb-6">
-        <h2 className="font-semibold mb-4 text-white flex items-center gap-2">
+        <h2 className="font-semibold mb-4 text-slate-800 flex items-center gap-2">
           {editingId ? (
             <>
-              <Edit3 size={18} className="text-blue-400" />
+              <Edit3 size={18} className="text-indigo-500" />
               Edit Pengajar
             </>
           ) : (
             <>
-              <Plus size={18} className="text-blue-400" />
+              <Plus size={18} className="text-indigo-500" />
               Tambah Pengajar Baru
             </>
           )}
@@ -153,7 +153,7 @@ export default function TeachersPage() {
             onChange={(e) => setEmail(e.target.value)}
           />
           {error && (
-            <div className="sm:col-span-2 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">
+            <div className="sm:col-span-2 text-sm text-rose-600 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">
               {error}
             </div>
           )}
@@ -213,28 +213,28 @@ export default function TeachersPage() {
               {!loading &&
                 teachers.map((t) => (
                   <tr key={t.id}>
-                    <td className="p-4 text-sm font-medium text-white">
+                    <td className="p-4 text-sm font-medium text-slate-800">
                       {t.name}
                     </td>
-                    <td className="p-4 text-sm text-slate-400">
+                    <td className="p-4 text-sm text-slate-500">
                       {t.subject || "-"}
                     </td>
-                    <td className="p-4 text-sm text-slate-400">
+                    <td className="p-4 text-sm text-slate-500">
                       {t.phone || "-"}
                     </td>
-                    <td className="p-4 text-sm text-slate-400 break-all">
+                    <td className="p-4 text-sm text-slate-500 break-all">
                       {t.email || "-"}
                     </td>
                     <td className="p-4 text-sm text-right whitespace-nowrap">
                       <button
                         onClick={() => startEdit(t)}
-                        className="text-blue-400 hover:text-blue-300 font-medium mr-3 transition-colors"
+                        className="text-indigo-500 hover:text-indigo-600 font-medium mr-3 transition-colors"
                       >
                         Edit
                       </button>
                       <button
                         onClick={() => handleDelete(t.id, t.name)}
-                        className="text-red-400 hover:text-red-300 font-medium transition-colors"
+                        className="text-rose-600 hover:text-rose-600 font-medium transition-colors"
                       >
                         Hapus
                       </button>

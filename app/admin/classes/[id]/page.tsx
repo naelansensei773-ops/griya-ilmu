@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
@@ -187,11 +187,11 @@ function ClassDetailContent() {
   if (error || !klass) {
     return (
       <div>
-        <div className="bg-red-500/10 border border-red-500/30 text-red-300 p-4 rounded-xl mb-4">
+        <div className="bg-red-500/10 border border-red-500/30 text-rose-600 p-4 rounded-xl mb-4">
           {error || "Kelas tidak ditemukan"}
         </div>
-        <Link href="/admin/classes" className="text-blue-400 hover:text-blue-300 text-sm">
-          ← Kembali
+        <Link href="/admin/classes" className="text-indigo-500 hover:text-indigo-600 text-sm">
+          â† Kembali
         </Link>
       </div>
     );
@@ -205,26 +205,26 @@ function ClassDetailContent() {
     <div>
       <Link
         href="/admin/classes"
-        className="text-sm text-slate-400 hover:text-white mb-4 inline-flex items-center gap-1.5 transition-colors"
+        className="text-sm text-slate-500 hover:text-slate-800 mb-4 inline-flex items-center gap-1.5 transition-colors"
       >
         <ArrowLeft size={16} /> Kembali ke daftar kelas
       </Link>
 
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">{klass.name}</h1>
-        <p className="text-sm text-slate-400">
-          {klass.subject || "Tanpa mapel"} · {klass.day_of_week || "-"} ·{" "}
+        <h1 className="text-3xl font-bold text-slate-800 mb-2">{klass.name}</h1>
+        <p className="text-sm text-slate-500">
+          {klass.subject || "Tanpa mapel"} Â· {klass.day_of_week || "-"} Â·{" "}
           {klass.start_time && klass.end_time
-            ? `${klass.start_time.slice(0, 5)} – ${klass.end_time.slice(0, 5)}`
+            ? `${klass.start_time.slice(0, 5)} â€“ ${klass.end_time.slice(0, 5)}`
             : "-"}{" "}
-          · {klass.room || "Tanpa ruang"} · Pengajar: {teacherName || "-"}
+          Â· {klass.room || "Tanpa ruang"} Â· Pengajar: {teacherName || "-"}
         </p>
       </div>
 
       {/* Siswa terdaftar */}
       <div className="glass rounded-2xl p-6 mb-6">
-        <h2 className="font-semibold mb-4 text-white flex items-center gap-2">
-          <Users size={18} className="text-blue-400" />
+        <h2 className="font-semibold mb-4 text-slate-800 flex items-center gap-2">
+          <Users size={18} className="text-indigo-500" />
           Siswa Terdaftar ({enrolled.length})
         </h2>
 
@@ -234,7 +234,7 @@ function ClassDetailContent() {
             value={selectedStudent}
             onChange={(e) => setSelectedStudent(e.target.value)}
           >
-            <option value="">— Pilih siswa untuk didaftarkan —</option>
+            <option value="">â€” Pilih siswa untuk didaftarkan â€”</option>
             {availableStudents.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
@@ -260,12 +260,12 @@ function ClassDetailContent() {
             {enrolled.map((s) => (
               <div
                 key={s.id}
-                className="flex items-center gap-2 bg-blue-500/10 border border-blue-400/30 rounded-full pl-4 pr-1 py-1 text-sm text-blue-200"
+                className="flex items-center gap-2 bg-blue-500/10 border border-blue-400/30 rounded-full pl-4 pr-1 py-1 text-sm text-indigo-700"
               >
                 <span>{s.name}</span>
                 <button
                   onClick={() => removeStudent(s.id, s.name)}
-                  className="w-6 h-6 rounded-full hover:bg-red-500/30 text-blue-300 hover:text-red-200 text-xs transition-colors"
+                  className="w-6 h-6 rounded-full hover:bg-red-500/30 text-indigo-600 hover:text-red-200 text-xs transition-colors"
                   title="Keluarkan"
                 >
                   <X size={14} className="mx-auto" />
@@ -279,8 +279,8 @@ function ClassDetailContent() {
       {/* Sesi */}
       <div className="glass rounded-2xl p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-semibold text-white flex items-center gap-2">
-            <Calendar size={18} className="text-blue-400" />
+          <h2 className="font-semibold text-slate-800 flex items-center gap-2">
+            <Calendar size={18} className="text-indigo-500" />
             Sesi Pertemuan ({sessions.length})
           </h2>
           <button
@@ -300,11 +300,11 @@ function ClassDetailContent() {
         {showSessionForm && (
           <form
             onSubmit={createSession}
-            className="bg-white/[0.03] rounded-xl p-4 mb-4 grid gap-3 border border-white/10"
+            className="bg-slate-50 rounded-xl p-4 mb-4 grid gap-3 border border-slate-200/60"
           >
             <div className="grid sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">
+                <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">
                   Tanggal *
                 </label>
                 <input
@@ -316,7 +316,7 @@ function ClassDetailContent() {
                 />
               </div>
               <div>
-                <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">
+                <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">
                   Topik / Materi
                 </label>
                 <input
@@ -328,7 +328,7 @@ function ClassDetailContent() {
               </div>
             </div>
             <div>
-              <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">
+              <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">
                 Catatan
               </label>
               <textarea
@@ -359,11 +359,11 @@ function ClassDetailContent() {
             {sessions.map((s) => (
               <div
                 key={s.id}
-                className="flex items-center justify-between gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] transition-colors flex-wrap"
+                className="flex items-center justify-between gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200/60 hover:bg-white/[0.06] transition-colors flex-wrap"
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline gap-2 flex-wrap">
-                    <span className="font-medium text-white">
+                    <span className="font-medium text-slate-800">
                       {new Date(s.date).toLocaleDateString("id-ID", {
                         weekday: "long",
                         day: "numeric",
@@ -372,8 +372,8 @@ function ClassDetailContent() {
                       })}
                     </span>
                     {s.topic && (
-                      <span className="text-sm text-slate-400">
-                        · {s.topic}
+                      <span className="text-sm text-slate-500">
+                        Â· {s.topic}
                       </span>
                     )}
                   </div>
@@ -390,7 +390,7 @@ function ClassDetailContent() {
                   </Link>
                   <button
                     onClick={() => deleteSession(s.id)}
-                    className="text-red-400 hover:text-red-300 p-1.5 transition-colors"
+                    className="text-rose-600 hover:text-rose-600 p-1.5 transition-colors"
                     title="Hapus sesi"
                   >
                     <Trash2 size={16} />
@@ -408,9 +408,9 @@ function ClassDetailContent() {
 function DetailSkeleton() {
   return (
     <div className="animate-pulse space-y-4">
-      <div className="h-4 w-40 bg-white/10 rounded" />
-      <div className="h-8 w-64 bg-white/10 rounded" />
-      <div className="h-4 w-96 bg-white/10 rounded" />
+      <div className="h-4 w-40 bg-slate-100 rounded" />
+      <div className="h-8 w-64 bg-slate-100 rounded" />
+      <div className="h-4 w-96 bg-slate-100 rounded" />
       <div className="glass rounded-2xl p-6 h-40" />
       <div className="glass rounded-2xl p-6 h-60" />
     </div>

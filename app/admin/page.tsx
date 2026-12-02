@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+﻿import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import {
@@ -14,8 +14,8 @@ export default function AdminDashboard() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-1">Dashboard</h1>
-        <p className="text-slate-400 text-sm">
+        <h1 className="text-3xl font-bold text-slate-800 mb-1">Dashboard</h1>
+        <p className="text-slate-500 text-sm">
           Ringkasan operasional Griya Ilmu
         </p>
       </div>
@@ -85,23 +85,23 @@ async function DashboardContent() {
             <Link
               key={s.label}
               href={s.href}
-              className="glass rounded-2xl p-6 hover:bg-white/[0.07] hover:border-blue-400/30 transition-all duration-300 group"
+              className="glass rounded-2xl p-6 hover:bg-slate-100/80 hover:border-blue-400/30 transition-all duration-300 group"
             >
               <div
                 className={`w-11 h-11 rounded-xl bg-gradient-to-br ${s.gradient} flex items-center justify-center mb-4`}
                 style={{ boxShadow: `0 0 20px ${s.glow}` }}
               >
-                <Icon size={20} className="text-white" />
+                <Icon size={20} className="text-slate-800" />
               </div>
-              <div className="text-xs text-slate-400 mb-1">{s.label}</div>
-              <div className="text-3xl font-bold text-white">{s.value}</div>
+              <div className="text-xs text-slate-500 mb-1">{s.label}</div>
+              <div className="text-3xl font-bold text-slate-800">{s.value}</div>
             </Link>
           );
         })}
       </div>
 
       <div className="glass rounded-2xl p-6">
-        <h2 className="font-semibold mb-4 text-white">Mulai Kelola</h2>
+        <h2 className="font-semibold mb-4 text-slate-800">Mulai Kelola</h2>
         <div className="flex flex-wrap gap-3">
           {stats.map((s) => (
             <Link
@@ -125,9 +125,9 @@ function DashboardSkeleton() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
         {[1, 2, 3, 4].map((i) => (
           <div key={i} className="glass rounded-2xl p-6">
-            <div className="w-11 h-11 rounded-xl bg-white/10 mb-4" />
-            <div className="h-3 w-20 bg-white/10 rounded mb-2" />
-            <div className="h-8 w-12 bg-white/10 rounded" />
+            <div className="w-11 h-11 rounded-xl bg-slate-100 mb-4" />
+            <div className="h-3 w-20 bg-slate-100 rounded mb-2" />
+            <div className="h-8 w-12 bg-slate-100 rounded" />
           </div>
         ))}
       </div>

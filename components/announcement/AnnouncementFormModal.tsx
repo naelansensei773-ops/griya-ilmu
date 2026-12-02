@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -79,7 +79,7 @@ export default function AnnouncementFormModal({ open, editing, onClose, onSucces
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={onClose}
         >
@@ -90,21 +90,21 @@ export default function AnnouncementFormModal({ open, editing, onClose, onSucces
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-white">
+              <h2 className="font-semibold text-slate-800">
                 {editing ? "Edit Pengumuman" : "Tambah Pengumuman"}
               </h2>
-              <button onClick={onClose} className="text-slate-400 hover:text-white p-1">
+              <button onClick={onClose} className="text-slate-500 hover:text-slate-800 p-1">
                 <X size={20} />
               </button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3">
               <div>
-                <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Judul</label>
+                <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Judul</label>
                 <input className={input} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Contoh: Libur Lebaran" />
               </div>
               <div>
-                <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Isi Pengumuman</label>
+                <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Isi Pengumuman</label>
                 <textarea
                   className={input + " min-h-[100px]"}
                   value={content}
@@ -114,19 +114,19 @@ export default function AnnouncementFormModal({ open, editing, onClose, onSucces
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Mulai</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Mulai</label>
                   <input type="date" className={input} value={startsAt} onChange={(e) => setStartsAt(e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Berakhir (opsional)</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Berakhir (opsional)</label>
                   <input type="date" className={input} value={endsAt} onChange={(e) => setEndsAt(e.target.value)} />
                 </div>
               </div>
-              <label className="flex items-center gap-2 text-sm text-slate-300">
+              <label className="flex items-center gap-2 text-sm text-slate-600">
                 <input type="checkbox" checked={isPinned} onChange={(e) => setIsPinned(e.target.checked)} className="rounded" />
                 Pin di atas (selalu tampil paling atas)
               </label>
-              <label className="flex items-center gap-2 text-sm text-slate-300">
+              <label className="flex items-center gap-2 text-sm text-slate-600">
                 <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="rounded" />
                 Aktifkan (tampil di portal ortu)
               </label>

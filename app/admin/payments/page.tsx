@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -207,8 +207,8 @@ function PaymentsContent() {
     <div>
       <div className="mb-8 flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-1">Pembayaran</h1>
-          <p className="text-slate-400 text-sm">{payments.length} transaksi tercatat</p>
+          <h1 className="text-3xl font-bold text-slate-800 mb-1">Pembayaran</h1>
+          <p className="text-slate-500 text-sm">{payments.length} transaksi tercatat</p>
         </div>
         <button
           onClick={() => setGenerateOpen(true)}
@@ -221,61 +221,61 @@ function PaymentsContent() {
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1 flex items-center gap-1.5">
-            <CheckCircle2 size={14} className="text-emerald-400" /> Lunas
+          <div className="text-xs text-slate-500 mb-1 flex items-center gap-1.5">
+            <CheckCircle2 size={14} className="text-emerald-600" /> Lunas
           </div>
-          <div className="text-xl font-bold text-emerald-400">{formatRupiah(stats.totalLunas)}</div>
+          <div className="text-xl font-bold text-emerald-600">{formatRupiah(stats.totalLunas)}</div>
           <div className="text-xs text-slate-500 mt-0.5">{stats.countLunas} transaksi</div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1 flex items-center gap-1.5">
+          <div className="text-xs text-slate-500 mb-1 flex items-center gap-1.5">
             <Bell size={14} className="text-orange-400" /> Tagihan
           </div>
           <div className="text-xl font-bold text-orange-400">{formatRupiah(stats.totalTagihan)}</div>
           <div className="text-xs text-slate-500 mt-0.5">{stats.countTagihan} transaksi</div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1 flex items-center gap-1.5">
-            <XCircle size={14} className="text-rose-400" /> Batal
+          <div className="text-xs text-slate-500 mb-1 flex items-center gap-1.5">
+            <XCircle size={14} className="text-rose-600" /> Batal
           </div>
-          <div className="text-xl font-bold text-rose-400">{stats.countBatal}</div>
+          <div className="text-xl font-bold text-rose-600">{stats.countBatal}</div>
           <div className="text-xs text-slate-500 mt-0.5">invoice</div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1">Total</div>
-          <div className="text-xl font-bold text-white">{payments.length}</div>
+          <div className="text-xs text-slate-500 mb-1">Total</div>
+          <div className="text-xl font-bold text-slate-800">{payments.length}</div>
           <div className="text-xs text-slate-500 mt-0.5">transaksi</div>
         </div>
       </div>
 
       {/* Form manual */}
       <div className="glass rounded-2xl p-6 mb-6">
-        <h2 className="font-semibold mb-4 text-white flex items-center gap-2">
-          <Plus size={18} className="text-blue-400" />
+        <h2 className="font-semibold mb-4 text-slate-800 flex items-center gap-2">
+          <Plus size={18} className="text-indigo-500" />
           {editingId ? "Edit Transaksi" : "Catat Pembayaran / Buat Tagihan Manual"}
         </h2>
 
         {students.length === 0 && (
-          <div className="mb-4 text-sm text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-3">
+          <div className="mb-4 text-sm text-amber-600 bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-3">
             Belum ada siswa. <Link href="/admin/students" className="font-semibold underline">Tambah siswa dulu</Link>.
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2 flex gap-2">
-            <button type="button" onClick={() => setStatus("tagihan")} className={`flex-1 py-2.5 rounded-xl text-sm font-medium transition-all ${status === "tagihan" ? "bg-orange-500/20 text-orange-300 border border-orange-500/50" : "glass-input text-slate-400"}`}>
-              ⏳ Tagihan (belum dibayar)
+            <button type="button" onClick={() => setStatus("tagihan")} className={`flex-1 py-2.5 rounded-xl text-sm font-medium transition-all ${status === "tagihan" ? "bg-orange-500/20 text-orange-300 border border-orange-500/50" : "glass-input text-slate-500"}`}>
+              â³ Tagihan (belum dibayar)
             </button>
-            <button type="button" onClick={() => setStatus("lunas")} className={`flex-1 py-2.5 rounded-xl text-sm font-medium transition-all ${status === "lunas" ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/50" : "glass-input text-slate-400"}`}>
-              ✅ Lunas (sudah dibayar)
+            <button type="button" onClick={() => setStatus("lunas")} className={`flex-1 py-2.5 rounded-xl text-sm font-medium transition-all ${status === "lunas" ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/50" : "glass-input text-slate-500"}`}>
+              âœ… Lunas (sudah dibayar)
             </button>
           </div>
 
           <select className={input} value={studentId} onChange={(e) => setStudentId(e.target.value)}>
-            <option value="">— Pilih siswa * —</option>
+            <option value="">â€” Pilih siswa * â€”</option>
             {students.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.name}{s.parent_phone ? ` · WA: ${s.parent_phone}` : " · ⚠️ WA kosong"}
+                {s.name}{s.parent_phone ? ` Â· WA: ${s.parent_phone}` : " Â· âš ï¸ WA kosong"}
               </option>
             ))}
           </select>
@@ -283,14 +283,14 @@ function PaymentsContent() {
           <input type="number" min="0" step="1000" className={input} placeholder="Jumlah (Rp) *" value={amount} onChange={(e) => setAmount(e.target.value)} />
 
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">
               {status === "lunas" ? "Tanggal Bayar *" : "Tanggal Tagihan"}
             </label>
             <input type="date" className={input} value={paymentDate} onChange={(e) => setPaymentDate(e.target.value)} />
           </div>
 
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Periode</label>
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Periode</label>
             <input type="month" className={input} value={period} onChange={(e) => setPeriod(e.target.value)} />
           </div>
 
@@ -299,14 +299,14 @@ function PaymentsContent() {
           </select>
 
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Jatuh Tempo</label>
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Jatuh Tempo</label>
             <input type="date" className={input} value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
           </div>
 
           <input className={`${input} sm:col-span-2`} placeholder="Catatan (opsional)" value={notes} onChange={(e) => setNotes(e.target.value)} />
 
           {error && (
-            <div className="sm:col-span-2 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">{error}</div>
+            <div className="sm:col-span-2 text-sm text-rose-600 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">{error}</div>
           )}
 
           <div className="sm:col-span-2 flex gap-2">
@@ -323,22 +323,22 @@ function PaymentsContent() {
       {/* Filter */}
       <div className="glass rounded-2xl p-4 mb-4 flex flex-wrap gap-3 items-end">
         <div className="flex-1 min-w-[200px]">
-          <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Cari</label>
+          <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Cari</label>
           <input className={input} placeholder="Cari nama / invoice..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
         </div>
         <div className="flex-1 min-w-[180px]">
-          <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Siswa</label>
+          <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Siswa</label>
           <select className={input} value={filterStudent} onChange={(e) => setFilterStudent(e.target.value)}>
             <option value="">Semua siswa</option>
             {students.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </div>
         <div className="min-w-[150px]">
-          <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Periode</label>
+          <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Periode</label>
           <input type="month" className={input} value={filterPeriod} onChange={(e) => setFilterPeriod(e.target.value)} />
         </div>
         <div className="min-w-[130px]">
-          <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Status</label>
+          <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Status</label>
           <select className={input} value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
             <option value="">Semua</option>
             <option value="lunas">Lunas</option>
@@ -347,8 +347,8 @@ function PaymentsContent() {
           </select>
         </div>
         {(filterStudent || filterPeriod || filterStatus || searchQuery) && (
-          <button onClick={() => { setFilterStudent(""); setFilterPeriod(""); setFilterStatus(""); setSearchQuery(""); }} className="text-sm text-slate-400 hover:text-white px-3 py-2.5">
-            ✕ Reset
+          <button onClick={() => { setFilterStudent(""); setFilterPeriod(""); setFilterStatus(""); setSearchQuery(""); }} className="text-sm text-slate-500 hover:text-slate-800 px-3 py-2.5">
+            âœ• Reset
           </button>
         )}
       </div>
@@ -398,11 +398,11 @@ function PaymentsContent() {
 function PaymentsSkeleton() {
   return (
     <div className="animate-pulse space-y-4">
-      <div className="h-8 w-48 bg-white/10 rounded" />
+      <div className="h-8 w-48 bg-slate-100 rounded" />
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {[1, 2, 3, 4].map((i) => <div key={i} className="h-24 bg-white/5 rounded-2xl" />)}
+        {[1, 2, 3, 4].map((i) => <div key={i} className="h-24 bg-slate-100/60 rounded-2xl" />)}
       </div>
-      <div className="h-64 bg-white/5 rounded-2xl" />
+      <div className="h-64 bg-slate-100/60 rounded-2xl" />
     </div>
   );
 }

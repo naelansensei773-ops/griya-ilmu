@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import {
@@ -137,7 +137,7 @@ export default function PaymentTable({
                 return (
                   <tr key={p.id} className={`align-top ${isBatal ? "opacity-50" : ""}`}>
                     <td className="p-4 text-sm">
-                      <div className="font-mono text-xs text-blue-300">
+                      <div className="font-mono text-xs text-indigo-600">
                         {p.invoice_no ?? "-"}
                       </div>
                       <div className="text-xs text-slate-500 mt-0.5">
@@ -145,21 +145,21 @@ export default function PaymentTable({
                       </div>
                     </td>
                     <td className="p-4 text-sm">
-                      <div className="font-medium text-white">{st?.name ?? "-"}</div>
+                      <div className="font-medium text-slate-800">{st?.name ?? "-"}</div>
                       {st?.parent_phone && (
-                        <div className="text-xs text-emerald-400 mt-0.5">
+                        <div className="text-xs text-emerald-600 mt-0.5">
                           WA: {st.parent_phone}
                         </div>
                       )}
                     </td>
-                    <td className="p-4 text-sm text-slate-400">
+                    <td className="p-4 text-sm text-slate-500">
                       {formatPeriodLong(p.period)}
                     </td>
-                    <td className="p-4 text-sm font-semibold text-white whitespace-nowrap">
+                    <td className="p-4 text-sm font-semibold text-slate-800 whitespace-nowrap">
                       {formatRupiah(total)}
                       {(p.discount ?? 0) > 0 || (p.late_fee ?? 0) > 0 ? (
                         <div className="text-[10px] text-slate-500 font-normal">
-                          {p.discount ? `− ${formatRupiah(p.discount)}` : ""}
+                          {p.discount ? `âˆ’ ${formatRupiah(p.discount)}` : ""}
                           {p.late_fee ? ` + ${formatRupiah(p.late_fee)}` : ""}
                         </div>
                       ) : null}
@@ -167,7 +167,7 @@ export default function PaymentTable({
                     <td className="p-4 text-sm">
                       {isLunas && p.paid_at ? (
                         <div>
-                          <div className="text-xs text-emerald-400 flex items-center gap-1">
+                          <div className="text-xs text-emerald-600 flex items-center gap-1">
                             <CheckCircle2 size={12} /> {p.method ?? "-"}
                           </div>
                           <div className="text-xs text-slate-500 mt-0.5">
@@ -186,11 +186,11 @@ export default function PaymentTable({
                           isLunas
                             ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
                             : isBatal
-                            ? "bg-rose-500/15 text-rose-300 border border-rose-500/30"
+                            ? "bg-rose-500/15 text-rose-600 border border-rose-500/30"
                             : "bg-orange-500/15 text-orange-300 border border-orange-500/30"
                         }`}
                       >
-                        {isLunas ? "✅ Lunas" : isBatal ? "✕ Batal" : "⏳ Tagihan"}
+                        {isLunas ? "âœ… Lunas" : isBatal ? "âœ• Batal" : "â³ Tagihan"}
                       </span>
                     </td>
                     <td className="p-4 text-sm text-right">
@@ -214,14 +214,14 @@ export default function PaymentTable({
                           <>
                             <button
                               onClick={() => handleKirimTagihan(p)}
-                              className="text-xs px-2.5 py-1.5 rounded-lg font-medium text-white bg-emerald-600 hover:bg-emerald-500 transition-colors flex items-center gap-1"
+                              className="text-xs px-2.5 py-1.5 rounded-lg font-medium text-slate-800 bg-emerald-600 hover:bg-emerald-500 transition-colors flex items-center gap-1"
                               title="Kirim tagihan via WA"
                             >
                               <MessageCircle size={12} /> Tagih
                             </button>
                             <button
                               onClick={() => handlePengingat(p)}
-                              className="text-xs px-2.5 py-1.5 rounded-lg font-medium text-white bg-orange-600 hover:bg-orange-500 transition-colors flex items-center gap-1"
+                              className="text-xs px-2.5 py-1.5 rounded-lg font-medium text-slate-800 bg-orange-600 hover:bg-orange-500 transition-colors flex items-center gap-1"
                               title="Kirim pengingat"
                             >
                               <Bell size={12} /> Ingatkan
@@ -238,7 +238,7 @@ export default function PaymentTable({
                         {isLunas && (
                           <button
                             onClick={() => handleKirimLunas(p)}
-                            className="text-xs px-2.5 py-1.5 rounded-lg font-medium text-white bg-emerald-600 hover:bg-emerald-500 transition-colors flex items-center gap-1"
+                            className="text-xs px-2.5 py-1.5 rounded-lg font-medium text-slate-800 bg-emerald-600 hover:bg-emerald-500 transition-colors flex items-center gap-1"
                             title="Konfirmasi lunas via WA"
                           >
                             <CheckCircle2 size={12} /> Konfirmasi
@@ -248,7 +248,7 @@ export default function PaymentTable({
                         <div className="relative">
                           <button
                             onClick={() => setOpenMenuId(openMenuId === p.id ? null : p.id)}
-                            className="text-xs px-1.5 py-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+                            className="text-xs px-1.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
                           >
                             <MoreVertical size={14} />
                           </button>
@@ -258,13 +258,13 @@ export default function PaymentTable({
                                 className="fixed inset-0 z-10"
                                 onClick={() => setOpenMenuId(null)}
                               />
-                              <div className="absolute right-0 top-full mt-1 z-20 w-44 glass rounded-xl overflow-hidden border border-white/10 shadow-xl">
+                              <div className="absolute right-0 top-full mt-1 z-20 w-44 glass rounded-xl overflow-hidden border border-slate-200/60 shadow-xl">
                                 <button
                                   onClick={() => {
                                     onViewDetail(p);
                                     setOpenMenuId(null);
                                   }}
-                                  className="w-full px-3 py-2 text-left text-xs text-white hover:bg-white/10 flex items-center gap-2"
+                                  className="w-full px-3 py-2 text-left text-xs text-slate-800 hover:bg-slate-100 flex items-center gap-2"
                                 >
                                   <Eye size={12} /> Lihat Detail
                                 </button>
@@ -273,7 +273,7 @@ export default function PaymentTable({
                                     onEdit(p);
                                     setOpenMenuId(null);
                                   }}
-                                  className="w-full px-3 py-2 text-left text-xs text-white hover:bg-white/10 flex items-center gap-2"
+                                  className="w-full px-3 py-2 text-left text-xs text-slate-800 hover:bg-slate-100 flex items-center gap-2"
                                 >
                                   <Pencil size={12} /> Update Tagihan
                                 </button>
@@ -283,7 +283,7 @@ export default function PaymentTable({
                                       onManageFee(st);
                                       setOpenMenuId(null);
                                     }}
-                                    className="w-full px-3 py-2 text-left text-xs text-blue-300 hover:bg-white/10 flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-left text-xs text-indigo-600 hover:bg-slate-100 flex items-center gap-2"
                                   >
                                     <Wallet size={12} /> Atur Tarif
                                   </button>
@@ -294,7 +294,7 @@ export default function PaymentTable({
                                       onCancel(p);
                                       setOpenMenuId(null);
                                     }}
-                                    className="w-full px-3 py-2 text-left text-xs text-rose-300 hover:bg-rose-500/10 flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-left text-xs text-rose-600 hover:bg-rose-500/10 flex items-center gap-2"
                                   >
                                     <XCircle size={12} /> Batalkan
                                   </button>

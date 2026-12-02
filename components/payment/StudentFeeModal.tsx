@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -91,7 +91,7 @@ export default function StudentFeeModal({ student, onClose }: Props) {
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         onClick={onClose}
       >
@@ -103,17 +103,17 @@ export default function StudentFeeModal({ student, onClose }: Props) {
         >
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="font-semibold text-white">Tarif Custom Siswa</h2>
-              <p className="text-xs text-slate-400 mt-0.5">{student.name}</p>
+              <h2 className="font-semibold text-slate-800">Tarif Custom Siswa</h2>
+              <p className="text-xs text-slate-500 mt-0.5">{student.name}</p>
             </div>
-            <button onClick={onClose} className="text-slate-400 hover:text-white p-1">
+            <button onClick={onClose} className="text-slate-500 hover:text-slate-800 p-1">
               <X size={20} />
             </button>
           </div>
 
           {/* Existing fees */}
           <div className="mb-4">
-            <div className="text-xs text-blue-300 mb-2 uppercase tracking-wider">Tarif Aktif</div>
+            <div className="text-xs text-indigo-600 mb-2 uppercase tracking-wider">Tarif Aktif</div>
             {loading ? (
               <div className="text-sm text-slate-500 text-center py-3">Memuat...</div>
             ) : fees.length === 0 ? (
@@ -125,19 +125,19 @@ export default function StudentFeeModal({ student, onClose }: Props) {
                 {fees.map((f) => (
                   <div key={f.id} className="glass-input rounded-xl p-3 flex items-center justify-between">
                     <div>
-                      <div className="text-sm font-semibold text-white">
+                      <div className="text-sm font-semibold text-slate-800">
                         {formatRupiah(f.amount)}{" "}
-                        <span className="text-xs text-blue-300 font-normal">
+                        <span className="text-xs text-indigo-600 font-normal">
                           /{f.period_type === "per-sesi" ? "sesi" : "bulan"}
                         </span>
                       </div>
                       <div className="text-xs text-slate-500 mt-0.5">
                         {formatDateShort(f.effective_from)}
-                        {f.effective_to ? ` → ${formatDateShort(f.effective_to)}` : " → seterusnya"}
+                        {f.effective_to ? ` â†’ ${formatDateShort(f.effective_to)}` : " â†’ seterusnya"}
                       </div>
-                      {f.notes && <div className="text-xs text-slate-400 mt-0.5 italic">{f.notes}</div>}
+                      {f.notes && <div className="text-xs text-slate-500 mt-0.5 italic">{f.notes}</div>}
                     </div>
-                    <button onClick={() => handleDelete(f.id)} className="text-rose-400 hover:text-rose-300 p-1.5">
+                    <button onClick={() => handleDelete(f.id)} className="text-rose-600 hover:text-rose-600 p-1.5">
                       <Trash2 size={16} />
                     </button>
                   </div>
@@ -147,18 +147,18 @@ export default function StudentFeeModal({ student, onClose }: Props) {
           </div>
 
           {/* Add form */}
-          <form onSubmit={handleAdd} className="space-y-3 border-t border-white/10 pt-4">
-            <div className="text-xs text-blue-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+          <form onSubmit={handleAdd} className="space-y-3 border-t border-slate-200/60 pt-4">
+            <div className="text-xs text-indigo-600 uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <Plus size={14} /> Tambah Tarif Baru
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-xs text-slate-400 mb-1 block">Jumlah (Rp)</label>
+                <label className="text-xs text-slate-500 mb-1 block">Jumlah (Rp)</label>
                 <input type="number" min="0" step="1000" className={input} value={amount} onChange={(e) => setAmount(e.target.value)} required />
               </div>
               <div>
-                <label className="text-xs text-slate-400 mb-1 block">Tipe</label>
+                <label className="text-xs text-slate-500 mb-1 block">Tipe</label>
                 <select className={input} value={periodType} onChange={(e) => setPeriodType(e.target.value as any)}>
                   <option value="bulanan">Bulanan</option>
                   <option value="per-sesi">Per Sesi</option>
@@ -168,11 +168,11 @@ export default function StudentFeeModal({ student, onClose }: Props) {
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-xs text-slate-400 mb-1 block">Berlaku Dari</label>
+                <label className="text-xs text-slate-500 mb-1 block">Berlaku Dari</label>
                 <input type="date" className={input} value={effectiveFrom} onChange={(e) => setEffectiveFrom(e.target.value)} required />
               </div>
               <div>
-                <label className="text-xs text-slate-400 mb-1 block">Sampai (opsional)</label>
+                <label className="text-xs text-slate-500 mb-1 block">Sampai (opsional)</label>
                 <input type="date" className={input} value={effectiveTo} onChange={(e) => setEffectiveTo(e.target.value)} />
               </div>
             </div>

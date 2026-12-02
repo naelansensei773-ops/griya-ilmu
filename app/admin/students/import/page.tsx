@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -143,7 +143,7 @@ export default function ImportStudentsPage() {
       setRows(parsed);
       const valid = parsed.filter((r) => r.valid).length;
       toast.success(
-        `Terbaca ${parsed.length} baris · ${valid} valid, ${
+        `Terbaca ${parsed.length} baris Â· ${valid} valid, ${
           parsed.length - valid
         } error`
       );
@@ -198,27 +198,27 @@ export default function ImportStudentsPage() {
     <div>
       <Link
         href="/admin/students"
-        className="text-sm text-slate-400 hover:text-white mb-4 inline-flex items-center gap-1.5 transition-colors"
+        className="text-sm text-slate-500 hover:text-slate-800 mb-4 inline-flex items-center gap-1.5 transition-colors"
       >
         <ArrowLeft size={16} /> Kembali ke daftar siswa
       </Link>
 
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-1">Import Siswa</h1>
-        <p className="text-slate-400 text-sm">
+        <h1 className="text-3xl font-bold text-slate-800 mb-1">Import Siswa</h1>
+        <p className="text-slate-500 text-sm">
           Tambahkan banyak siswa sekaligus dari file Excel
         </p>
       </div>
 
-      {/* Step 1 — Template */}
+      {/* Step 1 â€” Template */}
       <div className="glass rounded-2xl p-6 mb-6">
         <div className="flex items-start gap-3 mb-4">
-          <div className="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-300 font-bold text-sm shrink-0">
+          <div className="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-indigo-600 font-bold text-sm shrink-0">
             1
           </div>
           <div>
-            <h2 className="font-semibold text-white">Unduh Template</h2>
-            <p className="text-sm text-slate-400 mt-1">
+            <h2 className="font-semibold text-slate-800">Unduh Template</h2>
+            <p className="text-sm text-slate-500 mt-1">
               Gunakan template agar format kolom sesuai. Jangan ubah judul
               kolom.
             </p>
@@ -231,36 +231,36 @@ export default function ImportStudentsPage() {
           <Download size={16} /> Download Template Excel
         </button>
 
-        <div className="ml-11 mt-4 p-3 rounded-lg bg-white/[0.03] border border-white/10 text-xs text-slate-400">
-          <strong className="text-slate-300">Kolom template:</strong> Nama
-          (wajib) · Kelas · Telepon Siswa · Nama Orang Tua · WA Orang Tua ·
+        <div className="ml-11 mt-4 p-3 rounded-lg bg-slate-50 border border-slate-200/60 text-xs text-slate-500">
+          <strong className="text-slate-600">Kolom template:</strong> Nama
+          (wajib) Â· Kelas Â· Telepon Siswa Â· Nama Orang Tua Â· WA Orang Tua Â·
           Status
         </div>
       </div>
 
-      {/* Step 2 — Upload */}
+      {/* Step 2 â€” Upload */}
       <div className="glass rounded-2xl p-6 mb-6">
         <div className="flex items-start gap-3 mb-4">
-          <div className="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-300 font-bold text-sm shrink-0">
+          <div className="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-indigo-600 font-bold text-sm shrink-0">
             2
           </div>
           <div>
-            <h2 className="font-semibold text-white">Upload File Excel</h2>
-            <p className="text-sm text-slate-400 mt-1">
+            <h2 className="font-semibold text-slate-800">Upload File Excel</h2>
+            <p className="text-sm text-slate-500 mt-1">
               Format yang didukung: .xlsx, .xls
             </p>
           </div>
         </div>
 
-        <label className="ml-11 flex flex-col items-center justify-center gap-2 px-6 py-10 rounded-xl border-2 border-dashed border-white/15 hover:border-blue-400/40 hover:bg-blue-500/5 cursor-pointer transition-all">
+        <label className="ml-11 flex flex-col items-center justify-center gap-2 px-6 py-10 rounded-xl border-2 border-dashed border-slate-200/70 hover:border-blue-400/40 hover:bg-blue-500/5 cursor-pointer transition-all">
           <input
             type="file"
             accept=".xlsx,.xls"
             onChange={handleFile}
             className="hidden"
           />
-          <FileSpreadsheet size={32} className="text-blue-400" />
-          <div className="text-sm text-white font-medium">
+          <FileSpreadsheet size={32} className="text-indigo-500" />
+          <div className="text-sm text-slate-800 font-medium">
             {fileName || "Klik untuk pilih file Excel"}
           </div>
           <div className="text-xs text-slate-500">
@@ -273,12 +273,12 @@ export default function ImportStudentsPage() {
       {importedCount !== null && (
         <div className="glass rounded-2xl p-6 mb-6 border border-emerald-500/30 bg-emerald-500/5">
           <div className="flex items-center gap-3">
-            <CheckCircle2 size={32} className="text-emerald-400 shrink-0" />
+            <CheckCircle2 size={32} className="text-emerald-600 shrink-0" />
             <div className="flex-1">
               <h3 className="font-semibold text-emerald-300">
                 Import berhasil!
               </h3>
-              <p className="text-sm text-slate-300 mt-1">
+              <p className="text-sm text-slate-600 mt-1">
                 {importedCount} siswa telah ditambahkan ke database.
               </p>
             </div>
@@ -292,16 +292,16 @@ export default function ImportStudentsPage() {
         </div>
       )}
 
-      {/* Step 3 — Preview */}
+      {/* Step 3 â€” Preview */}
       {rows.length > 0 && (
         <div className="glass rounded-2xl p-6">
           <div className="flex items-start gap-3 mb-4">
-            <div className="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-300 font-bold text-sm shrink-0">
+            <div className="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-indigo-600 font-bold text-sm shrink-0">
               3
             </div>
             <div className="flex-1">
-              <h2 className="font-semibold text-white">Preview & Import</h2>
-              <p className="text-sm text-slate-400 mt-1">
+              <h2 className="font-semibold text-slate-800">Preview & Import</h2>
+              <p className="text-sm text-slate-500 mt-1">
                 Periksa data sebelum diimpor ke database.
               </p>
             </div>
@@ -313,18 +313,18 @@ export default function ImportStudentsPage() {
               <CheckCircle2 size={12} /> {validCount} valid
             </span>
             {errorCount > 0 && (
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-red-500/15 text-red-300 border border-red-500/30 flex items-center gap-1">
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-red-500/15 text-rose-600 border border-red-500/30 flex items-center gap-1">
                 <XCircle size={12} /> {errorCount} error
               </span>
             )}
             {warningCount > 0 && (
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1">
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-600 border border-amber-500/30 flex items-center gap-1">
                 <AlertTriangle size={12} /> {warningCount} peringatan
               </span>
             )}
           </div>
 
-          <div className="ml-11 overflow-x-auto rounded-xl border border-white/10">
+          <div className="ml-11 overflow-x-auto rounded-xl border border-slate-200/60">
             <table className="w-full min-w-[900px] glass-table">
               <thead>
                 <tr>
@@ -352,38 +352,38 @@ export default function ImportStudentsPage() {
                     <td className="p-3 text-xs text-slate-500 font-mono">
                       {r.rowNum}
                     </td>
-                    <td className="p-3 text-sm text-white">
+                    <td className="p-3 text-sm text-slate-800">
                       {r.name || (
-                        <span className="text-red-400 italic">(kosong)</span>
+                        <span className="text-rose-600 italic">(kosong)</span>
                       )}
                     </td>
-                    <td className="p-3 text-sm text-slate-400">
+                    <td className="p-3 text-sm text-slate-500">
                       {r.grade_level || "-"}
                     </td>
-                    <td className="p-3 text-sm text-slate-400">
+                    <td className="p-3 text-sm text-slate-500">
                       {r.parent_name || "-"}
                     </td>
                     <td className="p-3 text-sm">
                       {r.parent_phone ? (
-                        <span className="text-emerald-400">
+                        <span className="text-emerald-600">
                           {r.parent_phone}
                         </span>
                       ) : (
                         <span className="text-slate-500">-</span>
                       )}
                     </td>
-                    <td className="p-3 text-sm text-slate-400">{r.status}</td>
+                    <td className="p-3 text-sm text-slate-500">{r.status}</td>
                     <td className="p-3 text-xs">
                       {r.error ? (
-                        <span className="text-red-400 flex items-center gap-1">
+                        <span className="text-rose-600 flex items-center gap-1">
                           <XCircle size={12} /> {r.error}
                         </span>
                       ) : r.warning ? (
-                        <span className="text-amber-400 flex items-center gap-1">
+                        <span className="text-amber-600 flex items-center gap-1">
                           <AlertTriangle size={12} /> {r.warning}
                         </span>
                       ) : (
-                        <span className="text-emerald-400 flex items-center gap-1">
+                        <span className="text-emerald-600 flex items-center gap-1">
                           <CheckCircle2 size={12} /> OK
                         </span>
                       )}
@@ -421,8 +421,8 @@ export default function ImportStudentsPage() {
           </div>
 
           {warningCount > 0 && (
-            <p className="ml-11 mt-3 text-xs text-amber-400/80">
-              ⚠️ Baris dengan peringatan (nama sudah ada) tetap akan diimpor —
+            <p className="ml-11 mt-3 text-xs text-amber-600/80">
+              âš ï¸ Baris dengan peringatan (nama sudah ada) tetap akan diimpor â€”
               mungkin bisa jadi duplikat. Hapus dulu baris tersebut jika tidak
               ingin duplikat.
             </p>

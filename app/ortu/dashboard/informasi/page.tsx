@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { MapPin, Phone, Clock, MessageCircle, BookOpen, Megaphone, Pin } from "lucide-react";
@@ -23,15 +23,15 @@ export default function InformasiPage() {
   const regular = announcements;
 
   const cards = [
-    { icon: MapPin, title: "Alamat", value: SITE.address, color: "text-blue-400" },
-    { icon: Phone, title: "Telepon", value: SITE.whatsapp, color: "text-emerald-400" },
-    { icon: Clock, title: "Jam Operasional", value: SITE.hours, color: "text-purple-400" },
+    { icon: MapPin, title: "Alamat", value: SITE.address, color: "text-indigo-500" },
+    { icon: Phone, title: "Telepon", value: SITE.whatsapp, color: "text-emerald-600" },
+    { icon: Clock, title: "Jam Operasional", value: SITE.hours, color: "text-purple-600" },
   ];
 
   return (
     <div className="p-4 md:p-6 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold text-white mb-1">Informasi</h1>
-      <p className="text-sm text-slate-400 mb-5">Pengumuman & kontak {SITE.name}</p>
+      <h1 className="text-2xl font-bold text-slate-800 mb-1">Informasi</h1>
+      <p className="text-sm text-slate-500 mb-5">Pengumuman & kontak {SITE.name}</p>
 
       {/* Running text untuk pengumuman pinned */}
       {!loadingAnn && <PinnedMarquee items={pinned} />}
@@ -39,12 +39,12 @@ export default function InformasiPage() {
       {/* Daftar pengumuman */}
       <div className="mb-6">
         <div className="flex items-center gap-2 mb-3">
-          <Megaphone size={18} className="text-amber-400" />
-          <h2 className="text-sm font-semibold text-white uppercase tracking-wider">Pengumuman</h2>
+          <Megaphone size={18} className="text-amber-600" />
+          <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-wider">Pengumuman</h2>
         </div>
 
         {loadingAnn ? (
-          <div className="glass rounded-2xl p-6 text-center text-slate-400 text-sm">Memuat pengumuman...</div>
+          <div className="glass rounded-2xl p-6 text-center text-slate-500 text-sm">Memuat pengumuman...</div>
         ) : regular.length === 0 ? (
           <div className="glass rounded-2xl p-6 text-center text-slate-500 text-sm">
             Belum ada pengumuman saat ini.
@@ -60,14 +60,14 @@ export default function InformasiPage() {
               >
                 <div className="flex items-center gap-2 mb-1">
                   {a.is_pinned && (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 border border-amber-500/30 uppercase tracking-wider flex items-center gap-1">
                       <Pin size={10} /> Penting
                     </span>
                   )}
                   <span className="text-[11px] text-slate-500">{formatDate(a.starts_at)}</span>
                 </div>
-                <h3 className="font-semibold text-white mb-1">{a.title}</h3>
-                <p className="text-sm text-slate-300 whitespace-pre-wrap">{a.content}</p>
+                <h3 className="font-semibold text-slate-800 mb-1">{a.title}</h3>
+                <p className="text-sm text-slate-600 whitespace-pre-wrap">{a.content}</p>
               </div>
             ))}
           </div>
@@ -75,7 +75,7 @@ export default function InformasiPage() {
       </div>
 
       {/* Kontak */}
-      <h2 className="text-sm font-semibold text-white uppercase tracking-wider mb-3">Kontak</h2>
+      <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-wider mb-3">Kontak</h2>
       <div className="space-y-3">
         {cards.map((c) => {
           const Icon = c.icon;
@@ -83,8 +83,8 @@ export default function InformasiPage() {
             <div key={c.title} className="glass rounded-2xl p-4 flex items-start gap-3">
               <Icon className={c.color + " mt-0.5 flex-shrink-0"} size={20} />
               <div>
-                <p className="text-xs text-slate-400 uppercase tracking-wider mb-1">{c.title}</p>
-                <p className="text-sm text-white">{c.value}</p>
+                <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">{c.title}</p>
+                <p className="text-sm text-slate-800">{c.value}</p>
               </div>
             </div>
           );
@@ -102,8 +102,8 @@ export default function InformasiPage() {
 
       <div className="mt-5 glass rounded-2xl p-4">
         <div className="flex items-center gap-2 mb-2">
-          <BookOpen size={16} className="text-blue-400" />
-          <p className="text-sm font-semibold text-white">Program & FAQ</p>
+          <BookOpen size={16} className="text-indigo-500" />
+          <p className="text-sm font-semibold text-slate-800">Program & FAQ</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a href="/#program" className="text-xs px-3 py-1.5 rounded-lg glass-input hover:border-blue-500/40">Program</a>

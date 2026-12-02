@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -44,13 +44,13 @@ export default function ParentLoginPage() {
       >
         <div className="text-center mb-6">
           <img src="/logo.png" alt={SITE.name} className="w-16 h-16 mx-auto mb-3 rounded-xl" />
-          <h1 className="text-xl font-bold text-white">Portal Orang Tua</h1>
-          <p className="text-xs text-slate-400 mt-1">{SITE.tagline}</p>
+          <h1 className="text-xl font-bold text-slate-800">Portal Orang Tua</h1>
+          <p className="text-xs text-slate-500 mt-1">{SITE.tagline}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Nomor WhatsApp</label>
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Nomor WhatsApp</label>
             <input
               className={input}
               value={phone}
@@ -60,19 +60,19 @@ export default function ParentLoginPage() {
             />
           </div>
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Password</label>
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Password</label>
             <div className="relative">
               <input
                 type={showPwd ? "text" : "password"}
                 className={input + " pr-10"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••"
+                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢"
               />
               <button
                 type="button"
                 onClick={() => setShowPwd((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800"
               >
                 {showPwd ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -90,17 +90,17 @@ export default function ParentLoginPage() {
 
         <p className="text-[11px] text-slate-500 mt-4 leading-relaxed">
           Gunakan nomor WA yang terdaftar saat mendaftarkan anak. Password default:{" "}
-          <span className="text-blue-300 font-mono">griya</span> + 4 digit terakhir nomor WA
+          <span className="text-indigo-600 font-mono">griya</span> + 4 digit terakhir nomor WA
           (contoh: <span className="font-mono">griya6789</span>).
         </p>
 
-        <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-          <Link href="/" className="text-slate-400 hover:text-white">← Beranda</Link>
+        <div className="mt-5 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs">
+          <Link href="/" className="text-slate-500 hover:text-slate-800">â† Beranda</Link>
           <a
             href={waAdmin}
             target="_blank"
             rel="noreferrer"
-            className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
+            className="text-emerald-600 hover:text-emerald-300 flex items-center gap-1"
           >
             <MessageCircle size={14} /> Lupa password? Hubungi admin
           </a>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -104,7 +104,7 @@ export default function GenerateInvoiceModal({ open, onClose, onSuccess }: Props
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         onClick={onClose}
       >
@@ -115,10 +115,10 @@ export default function GenerateInvoiceModal({ open, onClose, onSuccess }: Props
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-semibold text-white flex items-center gap-2">
-              <Sparkles size={18} className="text-blue-400" /> Generate Tagihan Bulanan
+            <h2 className="font-semibold text-slate-800 flex items-center gap-2">
+              <Sparkles size={18} className="text-indigo-500" /> Generate Tagihan Bulanan
             </h2>
-            <button onClick={onClose} className="text-slate-400 hover:text-white p-1">
+            <button onClick={onClose} className="text-slate-500 hover:text-slate-800 p-1">
               <X size={20} />
             </button>
           </div>
@@ -126,15 +126,15 @@ export default function GenerateInvoiceModal({ open, onClose, onSuccess }: Props
           {step === "config" && (
             <div className="space-y-4">
               <div>
-                <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Periode</label>
+                <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Periode</label>
                 <input type="month" className={input} value={period} onChange={(e) => setPeriod(e.target.value)} />
               </div>
               <div>
-                <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Jatuh Tempo</label>
+                <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Jatuh Tempo</label>
                 <input type="date" className={input} value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
               </div>
-              <div className="text-xs text-slate-400 bg-blue-500/5 border border-blue-500/20 rounded-xl px-4 py-3">
-                💡 Sistem akan otomatis menghitung tarif dari <b>harga custom siswa</b> atau <b>harga kelas</b>,
+              <div className="text-xs text-slate-500 bg-blue-500/5 border border-blue-500/20 rounded-xl px-4 py-3">
+                ðŸ’¡ Sistem akan otomatis menghitung tarif dari <b>harga custom siswa</b> atau <b>harga kelas</b>,
                 lalu mengecek siswa yang sudah punya invoice periode ini.
               </div>
               <button
@@ -142,7 +142,7 @@ export default function GenerateInvoiceModal({ open, onClose, onSuccess }: Props
                 disabled={loading}
                 className="w-full px-5 py-2.5 rounded-xl btn-primary text-sm flex items-center justify-center gap-2"
               >
-                {loading ? <><Loader2 size={16} className="animate-spin" /> Memuat preview...</> : "Preview Tagihan →"}
+                {loading ? <><Loader2 size={16} className="animate-spin" /> Memuat preview...</> : "Preview Tagihan â†’"}
               </button>
             </div>
           )}
@@ -150,31 +150,31 @@ export default function GenerateInvoiceModal({ open, onClose, onSuccess }: Props
           {step === "preview" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between text-sm">
-                <div className="text-slate-400">
-                  Periode <b className="text-white">{formatPeriodLong(period)}</b>
+                <div className="text-slate-500">
+                  Periode <b className="text-slate-800">{formatPeriodLong(period)}</b>
                 </div>
-                <button onClick={() => setStep("config")} className="text-xs text-blue-400 hover:text-blue-300">← Ubah</button>
+                <button onClick={() => setStep("config")} className="text-xs text-indigo-500 hover:text-indigo-600">â† Ubah</button>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div className="glass-input rounded-xl p-3 text-center">
-                  <div className="text-xs text-slate-400">Siap</div>
-                  <div className="text-lg font-bold text-white">{readyCount}</div>
+                  <div className="text-xs text-slate-500">Siap</div>
+                  <div className="text-lg font-bold text-slate-800">{readyCount}</div>
                 </div>
                 <div className="glass-input rounded-xl p-3 text-center">
-                  <div className="text-xs text-slate-400">Dipilih</div>
-                  <div className="text-lg font-bold text-emerald-400">{selectedCount}</div>
+                  <div className="text-xs text-slate-500">Dipilih</div>
+                  <div className="text-lg font-bold text-emerald-600">{selectedCount}</div>
                 </div>
                 <div className="glass-input rounded-xl p-3 text-center">
-                  <div className="text-xs text-slate-400">Total</div>
-                  <div className="text-sm font-bold text-white">{formatRupiah(totalAmount)}</div>
+                  <div className="text-xs text-slate-500">Total</div>
+                  <div className="text-sm font-bold text-slate-800">{formatRupiah(totalAmount)}</div>
                 </div>
               </div>
 
-              <div className="max-h-[400px] overflow-y-auto rounded-xl border border-white/10">
+              <div className="max-h-[400px] overflow-y-auto rounded-xl border border-slate-200/60">
                 <table className="w-full text-sm">
                   <thead className="sticky top-0 bg-slate-900/90 backdrop-blur">
-                    <tr className="text-xs text-slate-400">
+                    <tr className="text-xs text-slate-500">
                       <th className="p-2 w-8"></th>
                       <th className="p-2 text-left">Siswa</th>
                       <th className="p-2 text-left">Kelas</th>
@@ -187,7 +187,7 @@ export default function GenerateInvoiceModal({ open, onClose, onSuccess }: Props
                       const isSkip = !!r.skipReason;
                       const isChecked = selected.has(r.student.id);
                       return (
-                        <tr key={r.student.id} className={`border-t border-white/5 ${isSkip ? "opacity-50" : ""}`}>
+                        <tr key={r.student.id} className={`border-t border-slate-200/40 ${isSkip ? "opacity-50" : ""}`}>
                           <td className="p-2 text-center">
                             <input
                               type="checkbox"
@@ -198,26 +198,26 @@ export default function GenerateInvoiceModal({ open, onClose, onSuccess }: Props
                             />
                           </td>
                           <td className="p-2">
-                            <div className="text-white font-medium">{r.student.name}</div>
+                            <div className="text-slate-800 font-medium">{r.student.name}</div>
                             {r.student.grade_level && <div className="text-xs text-slate-500">{r.student.grade_level}</div>}
                           </td>
-                          <td className="p-2 text-xs text-slate-400">
-                            {r.classes.length > 0 ? r.classes.map((c) => c.name).join(", ") : "—"}
+                          <td className="p-2 text-xs text-slate-500">
+                            {r.classes.length > 0 ? r.classes.map((c) => c.name).join(", ") : "â€”"}
                           </td>
                           <td className="p-2 text-xs">
                             {r.periodType === "per-sesi" ? (
-                              <span className="text-amber-300">{r.sessionsCount}× sesi</span>
+                              <span className="text-amber-600">{r.sessionsCount}Ã— sesi</span>
                             ) : (
-                              <span className="text-blue-300">Bulanan</span>
+                              <span className="text-indigo-600">Bulanan</span>
                             )}
                           </td>
                           <td className="p-2 text-right">
                             {isSkip ? (
-                              <span className="text-xs text-rose-400 flex items-center gap-1 justify-end">
+                              <span className="text-xs text-rose-600 flex items-center gap-1 justify-end">
                                 <AlertTriangle size={12} /> {r.skipReason}
                               </span>
                             ) : (
-                              <span className="font-semibold text-white">{formatRupiah(r.amount)}</span>
+                              <span className="font-semibold text-slate-800">{formatRupiah(r.amount)}</span>
                             )}
                           </td>
                         </tr>

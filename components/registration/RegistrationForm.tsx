@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -95,10 +95,10 @@ export default function RegistrationForm() {
     return (
       <div className="glass rounded-2xl p-8 text-center max-w-lg mx-auto">
         <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mx-auto mb-4">
-          <Check className="text-emerald-400" size={32} />
+          <Check className="text-emerald-600" size={32} />
         </div>
-        <h2 className="text-xl font-bold text-white mb-2">Pendaftaran Terkirim!</h2>
-        <p className="text-sm text-slate-400 mb-4">
+        <h2 className="text-xl font-bold text-slate-800 mb-2">Pendaftaran Terkirim!</h2>
+        <p className="text-sm text-slate-500 mb-4">
           Terima kasih. Admin akan menghubungi Anda via WhatsApp untuk konfirmasi jadwal.
         </p>
         <button
@@ -118,7 +118,7 @@ export default function RegistrationForm() {
       {/* STEP 1: TIPE */}
       {step === "tipe" && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-white mb-2">Pilih Tipe Kelas</h3>
+          <h3 className="text-sm font-semibold text-slate-800 mb-2">Pilih Tipe Kelas</h3>
           {(["reguler", "private"] as ClassType[]).map((t) => (
             <button
               key={t}
@@ -126,12 +126,12 @@ export default function RegistrationForm() {
               className="w-full text-left p-4 rounded-xl glass-input hover:border-blue-500/40 transition flex items-center justify-between"
             >
               <div>
-                <p className="font-semibold text-white capitalize">{t}</p>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="font-semibold text-slate-800 capitalize">{t}</p>
+                <p className="text-xs text-slate-500 mt-0.5">
                   {t === "reguler" ? "Belajar berkelompok, jadwal tetap" : "1-on-1, jadwal fleksibel"}
                 </p>
               </div>
-              <ChevronRight size={18} className="text-blue-400" />
+              <ChevronRight size={18} className="text-indigo-500" />
             </button>
           ))}
         </div>
@@ -140,15 +140,15 @@ export default function RegistrationForm() {
       {/* STEP 2: JENJANG */}
       {step === "jenjang" && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-white mb-2">Pilih Jenjang</h3>
+          <h3 className="text-sm font-semibold text-slate-800 mb-2">Pilih Jenjang</h3>
           {GRADE_LEVELS.map((g) => (
             <button
               key={g}
               onClick={() => { setGradeLevel(g); setSelectedClassIds([]); setStep("kelas"); }}
               className="w-full text-left p-4 rounded-xl glass-input hover:border-blue-500/40 transition flex items-center justify-between"
             >
-              <span className="font-semibold text-white">{g}</span>
-              <ChevronRight size={18} className="text-blue-400" />
+              <span className="font-semibold text-slate-800">{g}</span>
+              <ChevronRight size={18} className="text-indigo-500" />
             </button>
           ))}
         </div>
@@ -157,11 +157,11 @@ export default function RegistrationForm() {
       {/* STEP 3: KELAS */}
       {step === "kelas" && (
         <div>
-          <h3 className="text-sm font-semibold text-white mb-2">Pilih Kelas (bisa lebih dari 1)</h3>
+          <h3 className="text-sm font-semibold text-slate-800 mb-2">Pilih Kelas (bisa lebih dari 1)</h3>
           {loading ? (
-            <div className="text-center py-8 text-slate-400"><Loader2 className="animate-spin inline" /> Memuat...</div>
+            <div className="text-center py-8 text-slate-500"><Loader2 className="animate-spin inline" /> Memuat...</div>
           ) : classes.length === 0 ? (
-            <p className="text-sm text-slate-400 py-6 text-center">
+            <p className="text-sm text-slate-500 py-6 text-center">
               Belum ada kelas aktif untuk {gradeLevel} {registrationType}. Hubungi admin.
             </p>
           ) : (
@@ -171,7 +171,7 @@ export default function RegistrationForm() {
                 const isBundle = (c.class_subjects?.length ?? 0) > 0;
                 const subjLabel = isBundle
                   ? c.class_subjects!.map((s) => s.subject).join(" + ")
-                  : c.subject ?? "—";
+                  : c.subject ?? "â€”";
                 return (
                   <label
                     key={c.id}
@@ -181,13 +181,13 @@ export default function RegistrationForm() {
                   >
                     <input type="checkbox" checked={checked} onChange={() => toggleClass(c.id)} className="mt-1 rounded" />
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-white">{c.name}</p>
-                      <p className="text-xs text-blue-300">{subjLabel}</p>
+                      <p className="text-sm font-medium text-slate-800">{c.name}</p>
+                      <p className="text-xs text-indigo-600">{subjLabel}</p>
                       <p className="text-[11px] text-slate-500 mt-0.5">
-                        {c.day_of_week} • {c.start_time?.slice(0, 5)}–{c.end_time?.slice(0, 5)} • {c.room ?? "—"}
+                        {c.day_of_week} â€¢ {c.start_time?.slice(0, 5)}â€“{c.end_time?.slice(0, 5)} â€¢ {c.room ?? "â€”"}
                       </p>
                     </div>
-                    <p className="text-sm font-semibold text-emerald-400 whitespace-nowrap">{formatRupiah(c.price)}</p>
+                    <p className="text-sm font-semibold text-emerald-600 whitespace-nowrap">{formatRupiah(c.price)}</p>
                   </label>
                 );
               })}
@@ -216,30 +216,30 @@ export default function RegistrationForm() {
       {/* STEP 4: PREFERENSI */}
       {step === "preferensi" && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-white mb-2">Preferensi Jadwal (opsional)</h3>
+          <h3 className="text-sm font-semibold text-slate-800 mb-2">Preferensi Jadwal (opsional)</h3>
           <div>
-            <p className="text-xs text-blue-300 mb-2 uppercase tracking-wider">Hari yang diinginkan</p>
+            <p className="text-xs text-indigo-600 mb-2 uppercase tracking-wider">Hari yang diinginkan</p>
             <div className="flex flex-wrap gap-2">
               {DAYS.map((d) => (
                 <button
                   key={d} type="button" onClick={() => toggleDay(d)}
                   className={`px-3 py-1.5 rounded-lg text-xs border transition ${
                     preferredDays.includes(d)
-                      ? "bg-blue-500/20 border-blue-500/40 text-blue-300"
-                      : "glass-input border-transparent text-slate-400"
+                      ? "bg-blue-500/20 border-blue-500/40 text-indigo-600"
+                      : "glass-input border-transparent text-slate-500"
                   }`}
                 >{d}</button>
               ))}
             </div>
           </div>
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Jam favorit</label>
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Jam favorit</label>
             <select className={input} value={preferredTime} onChange={(e) => setPreferredTime(e.target.value)}>
-              <option value="">— Fleksibel —</option>
-              <option value="pagi">Pagi (08:00–11:00)</option>
-              <option value="siang">Siang (13:00–15:00)</option>
-              <option value="sore">Sore (15:00–18:00)</option>
-              <option value="malam">Malam (18:00–20:00)</option>
+              <option value="">â€” Fleksibel â€”</option>
+              <option value="pagi">Pagi (08:00â€“11:00)</option>
+              <option value="siang">Siang (13:00â€“15:00)</option>
+              <option value="sore">Sore (15:00â€“18:00)</option>
+              <option value="malam">Malam (18:00â€“20:00)</option>
             </select>
           </div>
           <div className="flex gap-2 pt-2">
@@ -252,31 +252,31 @@ export default function RegistrationForm() {
       {/* STEP 5: DATA */}
       {step === "data" && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-white mb-2">Data Pendaftar</h3>
+          <h3 className="text-sm font-semibold text-slate-800 mb-2">Data Pendaftar</h3>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Nama Anak</label>
+              <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Nama Anak</label>
               <input className={input} value={studentName} onChange={(e) => setStudentName(e.target.value)} placeholder="Nama lengkap" />
             </div>
             <div>
-              <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Nama Orang Tua</label>
+              <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Nama Orang Tua</label>
               <input className={input} value={parentName} onChange={(e) => setParentName(e.target.value)} placeholder="Nama lengkap" />
             </div>
           </div>
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Nomor WA</label>
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Nomor WA</label>
             <input className={input} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="08123456789" />
           </div>
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Alamat</label>
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Alamat</label>
             <input className={input} value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Opsional" />
           </div>
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Catatan</label>
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Catatan</label>
             <input className={input} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Opsional" />
           </div>
 
-          <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-xs text-blue-200 space-y-1">
+          <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-xs text-indigo-700 space-y-1">
             <p><strong>Tipe:</strong> {registrationType}</p>
             <p><strong>Jenjang:</strong> {gradeLevel}</p>
             <p><strong>Kelas:</strong> {selectedClasses.map((c) => c.name).join(", ")}</p>
@@ -312,11 +312,11 @@ function StepHeader({ step }: { step: Step }) {
     <div className="flex items-center justify-between mb-5">
       {steps.map((s, i) => (
         <div key={s.key} className="flex items-center flex-1 last:flex-none">
-          <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${i <= idx ? "bg-blue-500 text-white" : "bg-white/10 text-slate-400"}`}>
+          <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${i <= idx ? "bg-blue-500 text-slate-800" : "bg-slate-100 text-slate-500"}`}>
             {i + 1}
           </div>
           {i < steps.length - 1 && (
-            <div className={`flex-1 h-0.5 mx-1 ${i < idx ? "bg-blue-500" : "bg-white/10"}`} />
+            <div className={`flex-1 h-0.5 mx-1 ${i < idx ? "bg-blue-500" : "bg-slate-100"}`} />
           )}
         </div>
       ))}

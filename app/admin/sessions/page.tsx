@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -133,7 +133,7 @@ export default function SesiAbsensiPage() {
   }
 
   async function handleDelete(row: SessionRow) {
-    if (!confirm(`Hapus sesi "${row.class?.name ?? "—"}" tanggal ${formatDate(row.date)}? Absensi terkait akan ikut terhapus.`)) return;
+    if (!confirm(`Hapus sesi "${row.class?.name ?? "â€”"}" tanggal ${formatDate(row.date)}? Absensi terkait akan ikut terhapus.`)) return;
     try {
       const supabase = createClient();
       const { error } = await supabase.from("sessions").delete().eq("id", row.id);
@@ -151,9 +151,9 @@ export default function SesiAbsensiPage() {
     <div className="p-6">
       <div className="flex items-start justify-between mb-5 flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Sesi & Absensi</h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Daftar semua sesi pertemuan lintas kelas — input absensi per pertemuan
+          <h1 className="text-2xl font-bold text-slate-800">Sesi & Absensi</h1>
+          <p className="text-sm text-slate-500 mt-1">
+            Daftar semua sesi pertemuan lintas kelas â€” input absensi per pertemuan
           </p>
         </div>
         <div className="flex gap-2">
@@ -172,26 +172,26 @@ export default function SesiAbsensiPage() {
 
       {showForm && (
         <form onSubmit={handleCreate} className="glass rounded-2xl p-5 mb-4 space-y-3">
-          <h3 className="text-sm font-semibold text-white">Buat Sesi Baru</h3>
+          <h3 className="text-sm font-semibold text-slate-800">Buat Sesi Baru</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Kelas</label>
+              <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Kelas</label>
               <select className={input} value={formClass} onChange={(e) => setFormClass(e.target.value)}>
-                <option value="">— Pilih kelas —</option>
+                <option value="">â€” Pilih kelas â€”</option>
                 {classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Tanggal</label>
+              <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Tanggal</label>
               <input type="date" className={input} value={formDate} onChange={(e) => setFormDate(e.target.value)} />
             </div>
           </div>
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Topik</label>
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Topik</label>
             <input className={input} value={formTopic} onChange={(e) => setFormTopic(e.target.value)} placeholder="Contoh: Persamaan Linear" />
           </div>
           <div>
-            <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Catatan (opsional)</label>
+            <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Catatan (opsional)</label>
             <input className={input} value={formNotes} onChange={(e) => setFormNotes(e.target.value)} placeholder="Catatan tambahan" />
           </div>
           <div className="flex justify-end">
@@ -204,18 +204,18 @@ export default function SesiAbsensiPage() {
 
       <div className="glass rounded-2xl p-4 mb-4 grid grid-cols-1 md:grid-cols-3 gap-3">
         <div>
-          <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Kelas</label>
+          <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Kelas</label>
           <select className={input} value={classFilter} onChange={(e) => setClassFilter(e.target.value)}>
             <option value="">Semua kelas</option>
             {classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </div>
         <div>
-          <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Bulan</label>
+          <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Bulan</label>
           <input type="month" className={input} value={monthFilter} onChange={(e) => setMonthFilter(e.target.value)} />
         </div>
         <div>
-          <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Cari</label>
+          <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Cari</label>
           <div className="relative">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
@@ -229,9 +229,9 @@ export default function SesiAbsensiPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-16 text-slate-400">Memuat sesi...</div>
+        <div className="text-center py-16 text-slate-500">Memuat sesi...</div>
       ) : filtered.length === 0 ? (
-        <div className="glass rounded-2xl p-10 text-center text-slate-400">
+        <div className="glass rounded-2xl p-10 text-center text-slate-500">
           <CalendarCheck size={36} className="mx-auto mb-3 opacity-40" />
           <p className="text-sm">
             {rows.length === 0
@@ -242,7 +242,7 @@ export default function SesiAbsensiPage() {
       ) : (
         <div className="glass rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-white/5 text-xs text-slate-400 uppercase tracking-wider">
+            <thead className="bg-slate-100/60 text-xs text-slate-500 uppercase tracking-wider">
               <tr>
                 <th className="text-left p-3">Tanggal</th>
                 <th className="text-left p-3">Kelas</th>
@@ -255,15 +255,15 @@ export default function SesiAbsensiPage() {
               {filtered.map((row) => {
                 const sudahDiisi = row.total_attendance > 0;
                 return (
-                  <tr key={row.id} className="border-t border-white/5 hover:bg-white/[0.02]">
-                    <td className="p-3 text-slate-300 whitespace-nowrap">
+                  <tr key={row.id} className="border-t border-slate-200/40 hover:bg-slate-50">
+                    <td className="p-3 text-slate-600 whitespace-nowrap">
                       {formatDate(row.date)}
                     </td>
-                    <td className="p-3 text-white font-medium">
-                      {row.class?.name ?? "—"}
+                    <td className="p-3 text-slate-800 font-medium">
+                      {row.class?.name ?? "â€”"}
                     </td>
-                    <td className="p-3 text-slate-400">
-                      {row.topic ?? "—"}
+                    <td className="p-3 text-slate-500">
+                      {row.topic ?? "â€”"}
                     </td>
                     <td className="p-3 text-center">
                       {sudahDiisi ? (
@@ -271,7 +271,7 @@ export default function SesiAbsensiPage() {
                           {row.hadir_count} / {row.total_attendance} hadir
                         </span>
                       ) : (
-                        <span className="text-xs px-2 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                        <span className="text-xs px-2 py-1 rounded-lg bg-amber-500/15 text-amber-600 border border-amber-500/30">
                           Belum diisi
                         </span>
                       )}
@@ -280,13 +280,13 @@ export default function SesiAbsensiPage() {
                       <div className="flex justify-end gap-1.5">
                         <Link
                           href={`/admin/sessions/${row.id}`}
-                          className="text-xs px-3 py-1.5 rounded-lg bg-blue-500/15 text-blue-300 hover:bg-blue-500/25 border border-blue-500/30 flex items-center gap-1 font-medium"
+                          className="text-xs px-3 py-1.5 rounded-lg bg-blue-500/15 text-indigo-600 hover:bg-blue-500/25 border border-blue-500/30 flex items-center gap-1 font-medium"
                         >
                           <ClipboardCheck size={12} /> Isi Absensi
                         </Link>
                         <button
                           onClick={() => handleDelete(row)}
-                          className="text-xs px-2.5 py-1.5 rounded-lg bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30"
+                          className="text-xs px-2.5 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 border border-rose-500/30"
                           title="Hapus sesi"
                         >
                           <Trash2 size={12} />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
@@ -175,11 +175,11 @@ function SessionAttendanceContent() {
   if (error && !session) {
     return (
       <div>
-        <div className="bg-red-500/10 border border-red-500/30 text-red-300 p-4 rounded-xl mb-4">
+        <div className="bg-red-500/10 border border-red-500/30 text-rose-600 p-4 rounded-xl mb-4">
           {error}
         </div>
-        <Link href="/admin/classes" className="text-blue-400 text-sm">
-          ← Kembali
+        <Link href="/admin/classes" className="text-indigo-500 text-sm">
+          â† Kembali
         </Link>
       </div>
     );
@@ -198,22 +198,22 @@ function SessionAttendanceContent() {
     <div>
       <Link
         href={`/admin/classes/${session.class_id}`}
-        className="text-sm text-slate-400 hover:text-white mb-4 inline-flex items-center gap-1.5 transition-colors"
+        className="text-sm text-slate-500 hover:text-slate-800 mb-4 inline-flex items-center gap-1.5 transition-colors"
       >
         <ArrowLeft size={16} /> Kembali ke kelas
       </Link>
 
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Absensi</h1>
-        <p className="text-sm text-slate-400">
-          {klass?.name} ·{" "}
+        <h1 className="text-3xl font-bold text-slate-800 mb-2">Absensi</h1>
+        <p className="text-sm text-slate-500">
+          {klass?.name} Â·{" "}
           {new Date(session.date).toLocaleDateString("id-ID", {
             weekday: "long",
             day: "numeric",
             month: "long",
             year: "numeric",
           })}
-          {session.topic && ` · ${session.topic}`}
+          {session.topic && ` Â· ${session.topic}`}
         </p>
         {session.notes && (
           <p className="text-sm text-slate-500 mt-1 italic">{session.notes}</p>
@@ -221,7 +221,7 @@ function SessionAttendanceContent() {
       </div>
 
       {students.length === 0 ? (
-        <div className="bg-amber-500/10 border border-amber-500/30 text-amber-300 rounded-xl p-4">
+        <div className="bg-amber-500/10 border border-amber-500/30 text-amber-600 rounded-xl p-4">
           Belum ada siswa terdaftar.{" "}
           <Link
             href={`/admin/classes/${session.class_id}`}
@@ -240,7 +240,7 @@ function SessionAttendanceContent() {
                 className="glass rounded-2xl p-4"
                 style={{ borderColor: st.activeBorder }}
               >
-                <div className="text-xs text-slate-400 mb-1">{st.label}</div>
+                <div className="text-xs text-slate-500 mb-1">{st.label}</div>
                 <div
                   className="text-3xl font-bold"
                   style={{ color: st.color }}
@@ -252,7 +252,7 @@ function SessionAttendanceContent() {
           </div>
 
           <div className="flex items-center gap-2 mb-4 flex-wrap">
-            <span className="text-sm text-slate-400">Tandai semua:</span>
+            <span className="text-sm text-slate-500">Tandai semua:</span>
             {STATUS_LIST.map((st) => (
               <button
                 key={st.value}
@@ -269,11 +269,11 @@ function SessionAttendanceContent() {
               <div
                 key={s.id}
                 className={`p-4 flex items-center justify-between gap-3 flex-wrap ${
-                  idx > 0 ? "border-t border-white/5" : ""
+                  idx > 0 ? "border-t border-slate-200/40" : ""
                 }`}
               >
                 <div>
-                  <div className="font-medium text-white">{s.name}</div>
+                  <div className="font-medium text-slate-800">{s.name}</div>
                   {s.grade_level && (
                     <div className="text-xs text-slate-500">
                       {s.grade_level}
@@ -312,16 +312,16 @@ function SessionAttendanceContent() {
           </div>
 
           {error && (
-            <div className="mt-4 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">
+            <div className="mt-4 text-sm text-rose-600 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">
               {error}
             </div>
           )}
 
-          <div className="sticky bottom-4 mt-6 glass-strong rounded-2xl p-4 shadow-[0_0_40px_rgba(0,0,0,0.4)] flex items-center justify-between gap-3 flex-wrap border border-white/15">
-            <div className="text-sm text-slate-400 flex items-center gap-2">
+          <div className="sticky bottom-4 mt-6 glass-strong rounded-2xl p-4 shadow-[0_0_40px_rgba(0,0,0,0.4)] flex items-center justify-between gap-3 flex-wrap border border-slate-200/70">
+            <div className="text-sm text-slate-500 flex items-center gap-2">
               {savedAt ? (
                 <>
-                  <CheckCircle2 size={16} className="text-emerald-400" />
+                  <CheckCircle2 size={16} className="text-emerald-600" />
                   Tersimpan {savedAt.toLocaleTimeString("id-ID")}
                 </>
               ) : (
@@ -346,12 +346,12 @@ function SessionAttendanceContent() {
 function AttendanceSkeleton() {
   return (
     <div className="animate-pulse space-y-4">
-      <div className="h-4 w-32 bg-white/10 rounded" />
-      <div className="h-8 w-48 bg-white/10 rounded" />
-      <div className="h-4 w-64 bg-white/10 rounded" />
+      <div className="h-4 w-32 bg-slate-100 rounded" />
+      <div className="h-8 w-48 bg-slate-100 rounded" />
+      <div className="h-4 w-64 bg-slate-100 rounded" />
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-24 bg-white/5 rounded-2xl" />
+          <div key={i} className="h-24 bg-slate-100/60 rounded-2xl" />
         ))}
       </div>
     </div>

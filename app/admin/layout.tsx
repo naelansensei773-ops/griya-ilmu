@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+﻿import { Suspense } from "react";
 import AdminAuth from "./AdminAuth";
 import AdminSidebar from "./AdminSidebar";
 import SidebarSkeleton from "./SidebarSkeleton";
@@ -9,7 +9,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex bg-[#050a14] relative">
+    <div className="min-h-screen flex bg-[#eef2ff] relative">
       {/* Background glow blobs */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[140px]" />

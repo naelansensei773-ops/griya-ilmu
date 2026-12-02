@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -52,39 +52,39 @@ export default function ProfilPage() {
 
   return (
     <div className="p-4 md:p-6 max-w-3xl mx-auto space-y-4">
-      <h1 className="text-2xl font-bold text-white">Profil</h1>
+      <h1 className="text-2xl font-bold text-slate-800">Profil</h1>
 
       <div className="glass rounded-2xl p-5">
         <div className="flex items-center gap-2 mb-3">
-          <User size={16} className="text-blue-400" />
-          <p className="text-sm font-semibold text-white">Data Orang Tua</p>
+          <User size={16} className="text-indigo-500" />
+          <p className="text-sm font-semibold text-slate-800">Data Orang Tua</p>
         </div>
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
-            <span className="text-slate-400">Nama</span>
-            <span className="text-white">{session?.name ?? "—"}</span>
+            <span className="text-slate-500">Nama</span>
+            <span className="text-slate-800">{session?.name ?? "â€”"}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Nomor WA</span>
-            <span className="text-white font-mono">{session ? displayPhone(session.phone) : "—"}</span>
+            <span className="text-slate-500">Nomor WA</span>
+            <span className="text-slate-800 font-mono">{session ? displayPhone(session.phone) : "â€”"}</span>
           </div>
         </div>
       </div>
 
       <div className="glass rounded-2xl p-5">
         <div className="flex items-center gap-2 mb-3">
-          <Users size={16} className="text-emerald-400" />
-          <p className="text-sm font-semibold text-white">Anak Terdaftar</p>
+          <Users size={16} className="text-emerald-600" />
+          <p className="text-sm font-semibold text-slate-800">Anak Terdaftar</p>
         </div>
         {children.length === 0 ? (
-          <p className="text-sm text-slate-400">Belum ada anak terdaftar.</p>
+          <p className="text-sm text-slate-500">Belum ada anak terdaftar.</p>
         ) : (
           <div className="space-y-2">
             {children.map((c) => (
-              <div key={c.id} className="p-3 rounded-xl bg-white/5 border border-white/10">
-                <p className="text-sm font-medium text-white">{c.name}</p>
-                <p className="text-xs text-slate-400">
-                  {c.grade_level ?? "—"} • {c.status ?? "—"} • {c.classes.length} kelas
+              <div key={c.id} className="p-3 rounded-xl bg-slate-100/60 border border-slate-200/60">
+                <p className="text-sm font-medium text-slate-800">{c.name}</p>
+                <p className="text-xs text-slate-500">
+                  {c.grade_level ?? "â€”"} â€¢ {c.status ?? "â€”"} â€¢ {c.classes.length} kelas
                 </p>
               </div>
             ))}
@@ -94,8 +94,8 @@ export default function ProfilPage() {
 
       <form onSubmit={handleChangePwd} className="glass rounded-2xl p-5 space-y-3">
         <div className="flex items-center gap-2 mb-1">
-          <KeyRound size={16} className="text-amber-400" />
-          <p className="text-sm font-semibold text-white">Ganti Password</p>
+          <KeyRound size={16} className="text-amber-600" />
+          <p className="text-sm font-semibold text-slate-800">Ganti Password</p>
         </div>
         <input type="password" className={input} placeholder="Password lama (opsional)" value={oldPwd} onChange={(e) => setOldPwd(e.target.value)} />
         <input type="password" className={input} placeholder="Password baru" value={newPwd} onChange={(e) => setNewPwd(e.target.value)} />
@@ -105,7 +105,7 @@ export default function ProfilPage() {
         </button>
       </form>
 
-      <button onClick={handleLogout} className="w-full px-5 py-3 rounded-xl bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30 flex items-center justify-center gap-2 text-sm">
+      <button onClick={handleLogout} className="w-full px-5 py-3 rounded-xl bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 border border-rose-500/30 flex items-center justify-center gap-2 text-sm">
         <LogOut size={16} /> Keluar dari Portal
       </button>
     </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Search, Plus } from "lucide-react";
 import type { ClassType } from "@/lib/types/class";
@@ -31,8 +31,8 @@ export default function ClassFilterBar({
             onClick={() => onTypeFilter(t.key)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
               typeFilter === t.key
-                ? "bg-blue-500/20 text-blue-300 border border-blue-500/30"
-                : "text-slate-400 hover:text-white"
+                ? "bg-blue-500/20 text-indigo-600 border border-blue-500/30"
+                : "text-slate-500 hover:text-slate-800"
             }`}
           >
             {t.label}
@@ -50,7 +50,7 @@ export default function ClassFilterBar({
         />
       </div>
 
-      <label className="flex items-center gap-2 text-xs text-slate-300 px-3 py-2 rounded-xl glass cursor-pointer whitespace-nowrap">
+      <label className="flex items-center gap-2 text-xs text-slate-600 px-3 py-2 rounded-xl glass cursor-pointer whitespace-nowrap">
         <input type="checkbox" checked={onlyActive} onChange={(e) => onOnlyActive(e.target.checked)} className="rounded" />
         Hanya aktif
       </label>

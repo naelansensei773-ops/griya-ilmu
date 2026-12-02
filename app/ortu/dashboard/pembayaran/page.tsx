@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -11,9 +11,9 @@ import InvoicePDF from "@/components/InvoicePDF";
 import { waLink } from "@/lib/config";
 
 const STATUS_STYLE: Record<string, string> = {
-  tagihan: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+  tagihan: "bg-amber-500/15 text-amber-600 border-amber-500/30",
   lunas: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  batal: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+  batal: "bg-rose-500/15 text-rose-600 border-rose-500/30",
 };
 
 export default function PembayaranPage() {
@@ -77,19 +77,19 @@ export default function PembayaranPage() {
   return (
     <div className="p-4 md:p-6 max-w-5xl mx-auto">
       <div className="mb-5">
-        <h1 className="text-2xl font-bold text-white">Tagihan & Pembayaran</h1>
-        <p className="text-sm text-slate-400 mt-1">Riwayat tagihan dan pelunasan anak</p>
+        <h1 className="text-2xl font-bold text-slate-800">Tagihan & Pembayaran</h1>
+        <p className="text-sm text-slate-500 mt-1">Riwayat tagihan dan pelunasan anak</p>
       </div>
 
       <div className="glass rounded-2xl p-4 mb-4 flex flex-col md:flex-row gap-3">
         <div className="flex-1">
-          <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Pilih Anak</label>
+          <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Pilih Anak</label>
           <select className="w-full px-4 py-2.5 rounded-xl glass-input text-sm" value={childId} onChange={(e) => setChildId(e.target.value)}>
             {children.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </div>
         <div className="flex-1">
-          <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Filter Status</label>
+          <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Filter Status</label>
           <select className="w-full px-4 py-2.5 rounded-xl glass-input text-sm" value={filter} onChange={(e) => setFilter(e.target.value as any)}>
             <option value="semua">Semua</option>
             <option value="tagihan">Belum Lunas</option>
@@ -101,17 +101,17 @@ export default function PembayaranPage() {
       {unpaidTotal > 0 && (
         <div className="glass rounded-2xl p-4 mb-4 bg-rose-500/5 border-rose-500/20">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400 uppercase tracking-wider">Total Belum Lunas</span>
-            <span className="text-2xl font-bold text-rose-400">{formatRupiah(unpaidTotal)}</span>
+            <span className="text-xs text-slate-500 uppercase tracking-wider">Total Belum Lunas</span>
+            <span className="text-2xl font-bold text-rose-600">{formatRupiah(unpaidTotal)}</span>
           </div>
         </div>
       )}
 
       <div className="space-y-3">
         {loading ? (
-          <p className="text-center py-8 text-slate-400">Memuat...</p>
+          <p className="text-center py-8 text-slate-500">Memuat...</p>
         ) : filtered.length === 0 ? (
-          <div className="glass rounded-2xl p-8 text-center text-slate-400">
+          <div className="glass rounded-2xl p-8 text-center text-slate-500">
             <Wallet size={32} className="mx-auto mb-2 opacity-40" />
             Tidak ada tagihan dengan filter ini.
           </div>
@@ -123,30 +123,30 @@ export default function PembayaranPage() {
                 <div className="flex flex-col md:flex-row md:items-center gap-3">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs text-blue-300 font-mono">{p.invoice_no ?? "—"}</span>
+                      <span className="text-xs text-indigo-600 font-mono">{p.invoice_no ?? "â€”"}</span>
                       <span className={`text-[10px] px-2 py-0.5 rounded-full border ${STATUS_STYLE[p.status ?? "tagihan"]}`}>
                         {p.status}
                       </span>
                     </div>
-                    <p className="text-sm text-white font-medium">{formatPeriod(p.period)}</p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-sm text-slate-800 font-medium">{formatPeriod(p.period)}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">
                       Jatuh tempo: {formatDate(p.due_date)}
-                      {p.paid_at && ` • Lunas: ${formatDate(p.paid_at)}`}
+                      {p.paid_at && ` â€¢ Lunas: ${formatDate(p.paid_at)}`}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className={`text-lg font-bold ${p.status === "lunas" ? "text-emerald-400" : "text-rose-400"}`}>
+                    <p className={`text-lg font-bold ${p.status === "lunas" ? "text-emerald-600" : "text-rose-600"}`}>
                       {formatRupiah(net)}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/5">
+                <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-200/40">
                   <InvoicePDF
                     invoiceNo={p.invoice_no ?? "-"}
                     date={formatDate(p.payment_date)}
-                    studentName={activeChild?.name ?? "—"}
-                    parentName={activeChild?.parent_name ?? "—"}
+                    studentName={activeChild?.name ?? "â€”"}
+                    parentName={activeChild?.parent_name ?? "â€”"}
                     period={p.period ?? ""}
                     amount={net}
                     method={p.method ?? "Tunai"}

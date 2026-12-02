@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -54,8 +54,8 @@ export default function AdminAnnouncementsPage() {
     <div className="p-6">
       <div className="flex items-start justify-between mb-5 flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Pengumuman</h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <h1 className="text-2xl font-bold text-slate-800">Pengumuman</h1>
+          <p className="text-sm text-slate-500 mt-1">
             Kelola pengumuman yang tampil di portal orang tua
           </p>
         </div>
@@ -68,9 +68,9 @@ export default function AdminAnnouncementsPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-16 text-slate-400">Memuat...</div>
+        <div className="text-center py-16 text-slate-500">Memuat...</div>
       ) : items.length === 0 ? (
-        <div className="glass rounded-2xl p-10 text-center text-slate-400">
+        <div className="glass rounded-2xl p-10 text-center text-slate-500">
           <Megaphone size={36} className="mx-auto mb-3 opacity-40" />
           <p className="text-sm">Belum ada pengumuman. Klik "Tambah" untuk mulai.</p>
         </div>
@@ -88,7 +88,7 @@ export default function AdminAnnouncementsPage() {
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       {item.is_pinned && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 uppercase tracking-wider flex items-center gap-1">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 border border-amber-500/30 uppercase tracking-wider flex items-center gap-1">
                           <Pin size={10} /> Pinned
                         </span>
                       )}
@@ -97,27 +97,27 @@ export default function AdminAnnouncementsPage() {
                           Tampil
                         </span>
                       ) : (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-400 border border-slate-500/30 uppercase tracking-wider">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-500 border border-slate-500/30 uppercase tracking-wider">
                           Tidak Tampil
                         </span>
                       )}
                     </div>
-                    <h3 className="font-semibold text-white">{item.title}</h3>
+                    <h3 className="font-semibold text-slate-800">{item.title}</h3>
                     <p className="text-xs text-slate-500 mt-1">
                       {formatDate(item.starts_at)}
-                      {item.ends_at && ` — ${formatDate(item.ends_at)}`}
+                      {item.ends_at && ` â€” ${formatDate(item.ends_at)}`}
                     </p>
                   </div>
                 </div>
-                <p className="text-sm text-slate-300 whitespace-pre-wrap mb-3">{item.content}</p>
-                <div className="flex gap-2 pt-2 border-t border-white/10">
+                <p className="text-sm text-slate-600 whitespace-pre-wrap mb-3">{item.content}</p>
+                <div className="flex gap-2 pt-2 border-t border-slate-200/60">
                   <button onClick={() => { setEditing(item); setModalOpen(true); }} className="text-xs px-3 py-1.5 rounded-lg btn-glass flex items-center gap-1">
                     <Edit size={12} /> Edit
                   </button>
                   <button onClick={() => handleToggle(item)} className="text-xs px-3 py-1.5 rounded-lg btn-glass flex items-center gap-1">
                     <Power size={12} /> {item.is_active ? "Nonaktifkan" : "Aktifkan"}
                   </button>
-                  <button onClick={() => handleDelete(item)} className="text-xs px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30 flex items-center gap-1">
+                  <button onClick={() => handleDelete(item)} className="text-xs px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 border border-rose-500/30 flex items-center gap-1">
                     <Trash2 size={12} /> Hapus
                   </button>
                 </div>

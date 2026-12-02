@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -139,8 +139,8 @@ export default function StudentsPage() {
     <div>
       <div className="flex items-center justify-between mb-8 flex-wrap gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-1">Data Siswa</h1>
-          <p className="text-slate-400 text-sm">
+          <h1 className="text-3xl font-bold text-slate-800 mb-1">Data Siswa</h1>
+          <p className="text-slate-500 text-sm">
             {students.length} siswa terdaftar
           </p>
         </div>
@@ -154,15 +154,15 @@ export default function StudentsPage() {
 
       {/* Form */}
       <div className="glass rounded-2xl p-6 mb-6">
-        <h2 className="font-semibold mb-4 text-white flex items-center gap-2">
+        <h2 className="font-semibold mb-4 text-slate-800 flex items-center gap-2">
           {editingId ? (
             <>
-              <Edit3 size={18} className="text-blue-400" />
+              <Edit3 size={18} className="text-indigo-500" />
               Edit Siswa
             </>
           ) : (
             <>
-              <Plus size={18} className="text-blue-400" />
+              <Plus size={18} className="text-indigo-500" />
               Tambah Siswa Baru
             </>
           )}
@@ -196,8 +196,8 @@ export default function StudentsPage() {
             <option value="nonaktif">Nonaktif</option>
           </select>
 
-          <div className="sm:col-span-2 border-t border-white/10 pt-3 mt-1">
-            <p className="text-xs text-blue-300 mb-2 font-medium uppercase tracking-wider">
+          <div className="sm:col-span-2 border-t border-slate-200/60 pt-3 mt-1">
+            <p className="text-xs text-indigo-600 mb-2 font-medium uppercase tracking-wider">
               Data Orang Tua (untuk penagihan WA)
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -217,7 +217,7 @@ export default function StudentsPage() {
           </div>
 
           {error && (
-            <div className="sm:col-span-2 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">
+            <div className="sm:col-span-2 text-sm text-rose-600 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">
               {error}
             </div>
           )}
@@ -264,7 +264,7 @@ export default function StudentsPage() {
           {search && (
             <button
               onClick={() => setSearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 transition-colors"
               aria-label="Hapus pencarian"
             >
               <X size={16} />
@@ -322,23 +322,23 @@ export default function StudentsPage() {
               {!loading &&
                 filtered.map((s) => (
                   <tr key={s.id}>
-                    <td className="p-4 text-sm font-medium text-white">
+                    <td className="p-4 text-sm font-medium text-slate-800">
                       {s.name}
                     </td>
-                    <td className="p-4 text-sm text-slate-400">
+                    <td className="p-4 text-sm text-slate-500">
                       {s.grade_level || "-"}
                     </td>
-                    <td className="p-4 text-sm text-slate-400">
+                    <td className="p-4 text-sm text-slate-500">
                       {s.parent_name || "-"}
                     </td>
                     <td className="p-4 text-sm">
                       {s.parent_phone ? (
-                        <span className="text-emerald-400">
+                        <span className="text-emerald-600">
                           {s.parent_phone}
                         </span>
                       ) : (
-                        <span className="text-amber-400 text-xs">
-                          ⚠️ kosong
+                        <span className="text-amber-600 text-xs">
+                          âš ï¸ kosong
                         </span>
                       )}
                     </td>
@@ -347,7 +347,7 @@ export default function StudentsPage() {
                         className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${
                           s.status === "aktif"
                             ? "bg-emerald-500/10 text-emerald-300 border border-emerald-500/30"
-                            : "bg-slate-500/10 text-slate-400 border border-slate-500/30"
+                            : "bg-slate-500/10 text-slate-500 border border-slate-500/30"
                         }`}
                       >
                         {s.status}
@@ -356,13 +356,13 @@ export default function StudentsPage() {
                     <td className="p-4 text-sm text-right whitespace-nowrap">
                       <button
                         onClick={() => startEdit(s)}
-                        className="text-blue-400 hover:text-blue-300 font-medium mr-3 transition-colors"
+                        className="text-indigo-500 hover:text-indigo-600 font-medium mr-3 transition-colors"
                       >
                         Edit
                       </button>
                       <button
                         onClick={() => handleDelete(s.id, s.name)}
-                        className="text-red-400 hover:text-red-300 font-medium transition-colors"
+                        className="text-rose-600 hover:text-rose-600 font-medium transition-colors"
                       >
                         Hapus
                       </button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -95,9 +95,9 @@ export default function AkunOrtuPage() {
     <div className="p-6">
       <div className="flex items-center justify-between mb-5">
         <div>
-          <h1 className="text-2xl font-bold text-white">Akun Orang Tua</h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Kelola akun portal orang tua — generate & reset password
+          <h1 className="text-2xl font-bold text-slate-800">Akun Orang Tua</h1>
+          <p className="text-sm text-slate-500 mt-1">
+            Kelola akun portal orang tua â€” generate & reset password
           </p>
         </div>
         <button onClick={load} className="px-3 py-2 rounded-xl btn-glass text-sm flex items-center gap-1.5">
@@ -107,16 +107,16 @@ export default function AkunOrtuPage() {
 
       <div className="grid grid-cols-3 gap-3 mb-4">
         <div className="glass rounded-2xl p-4">
-          <p className="text-xs text-slate-400 uppercase tracking-wider">Total Ortu</p>
-          <p className="text-2xl font-bold text-white mt-1">{stats.total}</p>
+          <p className="text-xs text-slate-500 uppercase tracking-wider">Total Ortu</p>
+          <p className="text-2xl font-bold text-slate-800 mt-1">{stats.total}</p>
         </div>
         <div className="glass rounded-2xl p-4">
           <p className="text-xs text-emerald-300 uppercase tracking-wider">Sudah Aktif</p>
-          <p className="text-2xl font-bold text-emerald-400 mt-1">{stats.aktif}</p>
+          <p className="text-2xl font-bold text-emerald-600 mt-1">{stats.aktif}</p>
         </div>
         <div className="glass rounded-2xl p-4">
-          <p className="text-xs text-amber-300 uppercase tracking-wider">Belum Dibuat</p>
-          <p className="text-2xl font-bold text-amber-400 mt-1">{stats.belum}</p>
+          <p className="text-xs text-amber-600 uppercase tracking-wider">Belum Dibuat</p>
+          <p className="text-2xl font-bold text-amber-600 mt-1">{stats.belum}</p>
         </div>
       </div>
 
@@ -131,16 +131,16 @@ export default function AkunOrtuPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-16 text-slate-400">Memuat...</div>
+        <div className="text-center py-16 text-slate-500">Memuat...</div>
       ) : filtered.length === 0 ? (
-        <div className="glass rounded-2xl p-8 text-center text-slate-400">
+        <div className="glass rounded-2xl p-8 text-center text-slate-500">
           <Users size={32} className="mx-auto mb-2 opacity-40" />
           {search ? "Tidak ada akun yang cocok." : "Belum ada data ortu."}
         </div>
       ) : (
         <div className="glass rounded-2xl overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-white/5 text-xs text-slate-400 uppercase tracking-wider">
+            <thead className="bg-slate-100/60 text-xs text-slate-500 uppercase tracking-wider">
               <tr>
                 <th className="text-left p-3">Orang Tua</th>
                 <th className="text-left p-3">Anak</th>
@@ -151,15 +151,15 @@ export default function AkunOrtuPage() {
             </thead>
             <tbody>
               {filtered.map((r) => (
-                <tr key={r.phone} className="border-t border-white/5">
+                <tr key={r.phone} className="border-t border-slate-200/40">
                   <td className="p-3">
-                    <p className="text-white font-medium">{r.parent_name ?? "—"}</p>
-                    <p className="text-xs text-blue-300 font-mono">{r.display_phone}</p>
+                    <p className="text-slate-800 font-medium">{r.parent_name ?? "â€”"}</p>
+                    <p className="text-xs text-indigo-600 font-mono">{r.display_phone}</p>
                   </td>
-                  <td className="p-3 text-slate-300">
+                  <td className="p-3 text-slate-600">
                     {r.children.map((c) => (
                       <div key={c.id} className="text-xs">
-                        {c.name} <span className="text-slate-500">({c.grade_level ?? "—"})</span>
+                        {c.name} <span className="text-slate-500">({c.grade_level ?? "â€”"})</span>
                       </div>
                     ))}
                   </td>
@@ -169,13 +169,13 @@ export default function AkunOrtuPage() {
                         Aktif
                       </span>
                     ) : (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 uppercase tracking-wider">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 border border-amber-500/30 uppercase tracking-wider">
                         Belum
                       </span>
                     )}
                   </td>
-                  <td className="p-3 text-xs text-slate-400">
-                    {r.last_sign_in ? new Date(r.last_sign_in).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "—"}
+                  <td className="p-3 text-xs text-slate-500">
+                    {r.last_sign_in ? new Date(r.last_sign_in).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "â€”"}
                   </td>
                   <td className="p-3">
                     <div className="flex justify-end gap-1.5">
@@ -183,7 +183,7 @@ export default function AkunOrtuPage() {
                         <button
                           onClick={() => handleReset(r.phone)}
                           disabled={processing === r.phone}
-                          className="text-xs px-2.5 py-1.5 rounded-lg bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 border border-amber-500/30 flex items-center gap-1"
+                          className="text-xs px-2.5 py-1.5 rounded-lg bg-amber-500/10 text-amber-600 hover:bg-amber-500/20 border border-amber-500/30 flex items-center gap-1"
                           title="Reset password ke default"
                         >
                           <KeyRound size={12} /> Reset
@@ -192,7 +192,7 @@ export default function AkunOrtuPage() {
                         <button
                           onClick={() => handleGenerate(r.phone)}
                           disabled={processing === r.phone}
-                          className="text-xs px-2.5 py-1.5 rounded-lg bg-blue-500/10 text-blue-300 hover:bg-blue-500/20 border border-blue-500/30 flex items-center gap-1"
+                          className="text-xs px-2.5 py-1.5 rounded-lg bg-blue-500/10 text-indigo-600 hover:bg-blue-500/20 border border-blue-500/30 flex items-center gap-1"
                           title="Buat akun baru"
                         >
                           <UserPlus size={12} /> Generate

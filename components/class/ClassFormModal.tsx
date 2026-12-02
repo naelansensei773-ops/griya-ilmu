@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -122,7 +122,7 @@ export default function ClassFormModal({ open, editing, teachers, onClose, onSuc
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={onClose}
         >
@@ -133,85 +133,85 @@ export default function ClassFormModal({ open, editing, teachers, onClose, onSuc
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-white">
+              <h2 className="font-semibold text-slate-800">
                 {editing ? "Edit Kelas" : "Tambah Kelas"}
               </h2>
-              <button onClick={onClose} className="text-slate-400 hover:text-white p-1">
+              <button onClick={onClose} className="text-slate-500 hover:text-slate-800 p-1">
                 <X size={20} />
               </button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3">
               <div>
-                <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Nama Kelas</label>
+                <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Nama Kelas</label>
                 <input className={input} value={name} onChange={(e) => setName(e.target.value)} placeholder="Matematika SMP Reguler A" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Tipe</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Tipe</label>
                   <select className={input} value={type} onChange={(e) => setType(e.target.value as ClassType)}>
                     <option value="reguler">Reguler</option>
                     <option value="private">Private</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Harga (Rp)</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Harga (Rp)</label>
                   <input type="number" min="0" step="1000" className={input} value={price} onChange={(e) => setPrice(e.target.value)} />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Hari</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Hari</label>
                   <select className={input} value={day} onChange={(e) => setDay(e.target.value)}>
                     {DAYS.map((d) => <option key={d} value={d}>{d}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Ruangan</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Ruangan</label>
                   <input className={input} value={room} onChange={(e) => setRoom(e.target.value)} placeholder="Ruang 1" />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Mulai</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Mulai</label>
                   <input type="time" className={input} value={startTime} onChange={(e) => setStartTime(e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Selesai</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Selesai</label>
                   <input type="time" className={input} value={endTime} onChange={(e) => setEndTime(e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Durasi (mnt)</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Durasi (mnt)</label>
                   <input type="number" min="30" step="15" className={input} value={duration} onChange={(e) => setDuration(e.target.value)} />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Guru (single)</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Guru (single)</label>
                   <select className={input} value={teacherId} onChange={(e) => setTeacherId(e.target.value)}>
-                    <option value="">— Pilih guru —</option>
+                    <option value="">â€” Pilih guru â€”</option>
                     {teachers.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Maks. Siswa</label>
+                  <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Maks. Siswa</label>
                   <input type="number" min="1" className={input} value={maxStudents} onChange={(e) => setMaxStudents(e.target.value)} placeholder="Kosongkan jika tak terbatas" />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs text-blue-300 mb-1.5 block uppercase tracking-wider">Mapel (single-subject)</label>
+                <label className="text-xs text-indigo-600 mb-1.5 block uppercase tracking-wider">Mapel (single-subject)</label>
                 <input className={input} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Matematika (kosongkan jika pakai bundle)" disabled={subjects.length > 0} />
               </div>
 
-              <div className="border-t border-white/10 pt-3">
+              <div className="border-t border-slate-200/60 pt-3">
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs text-blue-300 uppercase tracking-wider">Mapel Bundle (opsional)</label>
-                  <button type="button" onClick={() => setSubjects((s) => [...s, { subject: "", teacher_id: "", sessions_per_week: 1 }])} className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                  <label className="text-xs text-indigo-600 uppercase tracking-wider">Mapel Bundle (opsional)</label>
+                  <button type="button" onClick={() => setSubjects((s) => [...s, { subject: "", teacher_id: "", sessions_per_week: 1 }])} className="text-xs text-indigo-500 hover:text-indigo-600 flex items-center gap-1">
                     <Plus size={14} /> Tambah
                   </button>
                 </div>
@@ -222,18 +222,18 @@ export default function ClassFormModal({ open, editing, teachers, onClose, onSuc
                   <div key={i} className="grid grid-cols-12 gap-2 mb-2">
                     <input className={input + " col-span-5"} placeholder="Mapel" value={s.subject} onChange={(e) => setSubjects((arr) => arr.map((x, j) => j === i ? { ...x, subject: e.target.value } : x))} />
                     <select className={input + " col-span-4"} value={s.teacher_id} onChange={(e) => setSubjects((arr) => arr.map((x, j) => j === i ? { ...x, teacher_id: e.target.value } : x))}>
-                      <option value="">— Guru —</option>
+                      <option value="">â€” Guru â€”</option>
                       {teachers.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                     </select>
                     <input type="number" min="1" className={input + " col-span-2"} value={s.sessions_per_week} onChange={(e) => setSubjects((arr) => arr.map((x, j) => j === i ? { ...x, sessions_per_week: Number(e.target.value) || 1 } : x))} />
-                    <button type="button" onClick={() => setSubjects((arr) => arr.filter((_, j) => j !== i))} className="col-span-1 text-rose-400 hover:text-rose-300">
+                    <button type="button" onClick={() => setSubjects((arr) => arr.filter((_, j) => j !== i))} className="col-span-1 text-rose-600 hover:text-rose-600">
                       <Trash2 size={16} />
                     </button>
                   </div>
                 ))}
               </div>
 
-              <label className="flex items-center gap-2 text-sm text-slate-300">
+              <label className="flex items-center gap-2 text-sm text-slate-600">
                 <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="rounded" />
                 Aktifkan kelas (muncul di form pendaftaran publik)
               </label>

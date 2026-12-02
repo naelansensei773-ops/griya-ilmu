@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -46,10 +46,10 @@ type PaymentRow = {
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  hadir: "text-emerald-400",
-  izin: "text-blue-400",
+  hadir: "text-emerald-600",
+  izin: "text-indigo-500",
   sakit: "text-yellow-400",
-  alfa: "text-red-400",
+  alfa: "text-rose-600",
 };
 
 export default function StudentReportPage() {
@@ -197,14 +197,14 @@ function StudentReportContent() {
   if (error || !student) {
     return (
       <div>
-        <div className="bg-red-500/10 border border-red-500/30 text-red-300 p-4 rounded-xl mb-4">
+        <div className="bg-red-500/10 border border-red-500/30 text-rose-600 p-4 rounded-xl mb-4">
           {error || "Siswa tidak ditemukan"}
         </div>
         <Link
           href="/admin/reports"
-          className="text-blue-400 hover:text-blue-300 text-sm"
+          className="text-indigo-500 hover:text-indigo-600 text-sm"
         >
-          ← Kembali ke laporan
+          â† Kembali ke laporan
         </Link>
       </div>
     );
@@ -215,7 +215,7 @@ function StudentReportContent() {
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3 no-print">
         <Link
           href="/admin/reports"
-          className="text-sm text-slate-400 hover:text-white inline-flex items-center gap-1.5 transition-colors"
+          className="text-sm text-slate-500 hover:text-slate-800 inline-flex items-center gap-1.5 transition-colors"
         >
           <ArrowLeft size={16} /> Kembali ke laporan
         </Link>
@@ -237,10 +237,10 @@ function StudentReportContent() {
 
       {/* Student header */}
       <div className="glass rounded-2xl p-6 mb-6">
-        <h1 className="text-2xl font-bold text-white mb-1">{student.name}</h1>
-        <p className="text-sm text-slate-400">
-          Kelas: {student.grade_level || "-"} · Status: {student.status}
-          {student.parent_name && ` · Ortu: ${student.parent_name}`}
+        <h1 className="text-2xl font-bold text-slate-800 mb-1">{student.name}</h1>
+        <p className="text-sm text-slate-500">
+          Kelas: {student.grade_level || "-"} Â· Status: {student.status}
+          {student.parent_name && ` Â· Ortu: ${student.parent_name}`}
           {student.parent_phone && ` (${student.parent_phone})`}
         </p>
       </div>
@@ -248,14 +248,14 @@ function StudentReportContent() {
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1">Total Sesi</div>
-          <div className="text-2xl font-bold text-white">
+          <div className="text-xs text-slate-500 mb-1">Total Sesi</div>
+          <div className="text-2xl font-bold text-slate-800">
             {attStats.total}
           </div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1">Kehadiran</div>
-          <div className="text-2xl font-bold text-emerald-400">
+          <div className="text-xs text-slate-500 mb-1">Kehadiran</div>
+          <div className="text-2xl font-bold text-emerald-600">
             {attStats.percentage}%
           </div>
           <div className="text-xs text-slate-500 mt-0.5">
@@ -263,13 +263,13 @@ function StudentReportContent() {
           </div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1">Total Terbayar</div>
+          <div className="text-xs text-slate-500 mb-1">Total Terbayar</div>
           <div className="text-lg font-bold text-cyan-400">
             {fmtRupiah(payStats.paid)}
           </div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-slate-400 mb-1">Total Tagihan</div>
+          <div className="text-xs text-slate-500 mb-1">Total Tagihan</div>
           <div className="text-lg font-bold text-orange-400">
             {fmtRupiah(payStats.outstanding)}
           </div>
@@ -278,7 +278,7 @@ function StudentReportContent() {
 
       {/* Detail kehadiran */}
       <div className="glass rounded-2xl p-6 mb-6">
-        <h2 className="font-semibold text-white mb-4">
+        <h2 className="font-semibold text-slate-800 mb-4">
           Detail Kehadiran ({attendance.length})
         </h2>
         {attendance.length === 0 ? (
@@ -298,7 +298,7 @@ function StudentReportContent() {
               <tbody>
                 {attendance.map((a) => (
                   <tr key={a.id}>
-                    <td className="p-3 text-sm text-white whitespace-nowrap">
+                    <td className="p-3 text-sm text-slate-800 whitespace-nowrap">
                       {a.session.date
                         ? new Date(a.session.date).toLocaleDateString("id-ID", {
                             weekday: "short",
@@ -308,13 +308,13 @@ function StudentReportContent() {
                           })
                         : "-"}
                     </td>
-                    <td className="p-3 text-sm text-slate-400">
+                    <td className="p-3 text-sm text-slate-500">
                       {a.session.className || "-"}
                     </td>
                     <td className="p-3 text-sm text-right">
                       <span
                         className={`font-medium capitalize ${
-                          STATUS_COLORS[a.status] ?? "text-slate-400"
+                          STATUS_COLORS[a.status] ?? "text-slate-500"
                         }`}
                       >
                         {a.status}
@@ -330,7 +330,7 @@ function StudentReportContent() {
 
       {/* Detail pembayaran */}
       <div className="glass rounded-2xl p-6">
-        <h2 className="font-semibold text-white mb-4">
+        <h2 className="font-semibold text-slate-800 mb-4">
           Detail Pembayaran ({payments.length})
         </h2>
         {payments.length === 0 ? (
@@ -355,23 +355,23 @@ function StudentReportContent() {
                   const isLunas = p.status === "lunas";
                   return (
                     <tr key={p.id}>
-                      <td className="p-3 text-xs font-mono text-blue-300">
+                      <td className="p-3 text-xs font-mono text-indigo-600">
                         {p.invoice_no ?? "-"}
                       </td>
-                      <td className="p-3 text-sm text-white">
+                      <td className="p-3 text-sm text-slate-800">
                         {fmtPeriod(p.period)}
                       </td>
-                      <td className="p-3 text-sm text-slate-400 whitespace-nowrap">
+                      <td className="p-3 text-sm text-slate-500 whitespace-nowrap">
                         {new Date(p.payment_date).toLocaleDateString("id-ID", {
                           day: "2-digit",
                           month: "short",
                           year: "numeric",
                         })}
                       </td>
-                      <td className="p-3 text-sm text-slate-400">
+                      <td className="p-3 text-sm text-slate-500">
                         {p.method ?? "-"}
                       </td>
-                      <td className="p-3 text-sm text-right font-medium text-white whitespace-nowrap">
+                      <td className="p-3 text-sm text-right font-medium text-slate-800 whitespace-nowrap">
                         {fmtRupiah(Number(p.amount))}
                       </td>
                       <td className="p-3 text-sm text-right">
@@ -408,11 +408,11 @@ function StudentReportContent() {
 function DetailSkeleton() {
   return (
     <div className="animate-pulse space-y-4">
-      <div className="h-4 w-32 bg-white/10 rounded" />
+      <div className="h-4 w-32 bg-slate-100 rounded" />
       <div className="glass rounded-2xl p-6 h-24" />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-24 bg-white/5 rounded-2xl" />
+          <div key={i} className="h-24 bg-slate-100/60 rounded-2xl" />
         ))}
       </div>
       <div className="glass rounded-2xl p-6 h-64" />
