@@ -1,4 +1,4 @@
-﻿export default function SidebarSkeleton() {
+export default function SidebarSkeleton() {
   return (
     <aside className="hidden lg:block w-64 shrink-0 glass-strong border-r border-slate-200/60">
       <div className="p-6 border-b border-slate-200/60">

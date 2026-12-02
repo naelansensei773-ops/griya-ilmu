@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Search, Plus } from "lucide-react";
 import type { ClassType } from "@/lib/types/class";

@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import AdminAuth from "./AdminAuth";
 import AdminSidebar from "./AdminSidebar";
 import SidebarSkeleton from "./SidebarSkeleton";
