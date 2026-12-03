@@ -1,507 +1,368 @@
-// lib/services/paymentService.ts
 import { createClient } from "@/lib/supabase/client";
 import type {
   Payment,
-  PaymentFilter,
-  PaymentStatus,
+  Student,
   StudentFee,
-  UpdateInvoicePayload,
-  MarkPaidPayload,
+  PaymentFilter,
   GenerateInvoiceParams,
   GeneratePreviewRow,
-  GenerateResult,
-  PeriodType,
-  Student,
+  GenerateClassInvoiceParams,
+  UpdateInvoicePayload,
+  MarkPaidPayload,
 } from "@/lib/types/payment";
-import {
-  buildInvoiceNo,
-  countDayOfWeekInMonth,
-  invoicePrefix,
-  periodToEndDate,
-  periodToStartDate,
-} from "@/lib/utils/format";
 
 const supabase = createClient();
 
-const PAYMENT_SELECT =
-  "*, student:students(id, name, grade_level, parent_name, parent_phone)";
+// ==========================================
+// 1. FETCH HELPERS
+// ==========================================
+export async function fetchPayments(filter?: PaymentFilter) {
+  let query = supabase.from("payments").select(`
+    *,
+    student:students(id, name, grade_level, parent_name, parent_phone)
+  `).order("created_at", { ascending: false });
 
-/**
- * Normalisasi parameter generate.
- * Menerima:
- *   - string "YYYY-MM"  (dipakai GenerateInvoiceModal)
- *   - { month, year }   (dipakai internal / modal lain)
- */
-function normalizeGenerateParams(
-  arg: GenerateInvoiceParams | string | unknown,
-): GenerateInvoiceParams {
-  if (typeof arg === "string") {
-    const [y, m] = arg.split("-").map(Number);
-    if (y && m) return { month: m, year: y };
+  if (filter?.status && filter.status !== "semua") {
+    query = query.eq("status", filter.status);
   }
-  if (arg && typeof arg === "object") {
-    const o = arg as Record<string, unknown>;
-    if (typeof o.month === "number" && typeof o.year === "number") {
-      return { month: o.month, year: o.year };
-    }
+  if (filter?.period) {
+    query = query.eq("period", filter.period);
   }
-  const now = new Date();
-  return { month: now.getMonth() + 1, year: now.getFullYear() };
-}
+  if (filter?.search) {
+    query = query.ilike("student.name", `%${filter.search}%`);
+  }
 
-// ============ READ ============
-export async function getPayments(filter: PaymentFilter = {}): Promise<Payment[]> {
-  let q = supabase
-    .from("payments")
-    .select(PAYMENT_SELECT)
-    .order("created_at", { ascending: false });
-
-  if (filter.status && filter.status !== "semua") q = q.eq("status", filter.status);
-  if (filter.period) q = q.eq("period", filter.period);
-
-  const { data, error } = await q;
+  const { data, error } = await query;
   if (error) throw error;
-
-  let rows = (data ?? []) as unknown as Payment[];
-  if (filter.search) {
-    const s = filter.search.trim().toLowerCase();
-    rows = rows.filter(
-      (r) =>
-        r.invoice_no?.toLowerCase().includes(s) ||
-        r.period?.toLowerCase().includes(s) ||
-        r.student?.name?.toLowerCase().includes(s),
-    );
-  }
-  return rows;
+  return data as Payment[];
 }
 
-export const fetchPayments = getPayments;
-
-export async function getPaymentDetail(id: string): Promise<Payment | null> {
-  const { data, error } = await supabase
-    .from("payments")
-    .select(PAYMENT_SELECT)
-    .eq("id", id)
-    .maybeSingle();
-  if (error) throw error;
-  return (data as unknown as Payment) ?? null;
-}
-
-export async function getStudents(): Promise<Student[]> {
+export async function fetchStudents() {
   const { data, error } = await supabase
     .from("students")
     .select("id, name, grade_level, parent_name, parent_phone")
-    .eq("status", "aktif")
     .order("name");
   if (error) throw error;
-  return (data ?? []) as Student[];
+  return data as Student[];
 }
 
-export const fetchStudents = getStudents;
-
-// ============ UPDATE / PELUNASAN ============
-export async function updateInvoice(id: string, payload: UpdateInvoicePayload): Promise<Payment> {
-  const { data: existing, error: err1 } = await supabase
-    .from("payments")
-    .select("original_amount, amount")
-    .eq("id", id)
-    .single();
-  if (err1) throw err1;
-
-  const update: Record<string, unknown> = {
-    amount: payload.amount,
-    due_date: payload.due_date,
-    period: payload.period,
-    discount: payload.discount,
-    late_fee: payload.late_fee,
-    notes: payload.notes ?? null,
-  };
-  if (existing.original_amount == null) update.original_amount = existing.amount;
-
-  const { data, error } = await supabase
-    .from("payments")
-    .update(update)
-    .eq("id", id)
-    .select(PAYMENT_SELECT)
-    .single();
+export async function fetchStudentFees(studentId?: string) {
+  let query = supabase.from("student_fees").select("*").order("effective_from", { ascending: false });
+  if (studentId) query = query.eq("student_id", studentId);
+  
+  const { data, error } = await query;
   if (error) throw error;
-  return data as unknown as Payment;
+  return data as StudentFee[];
 }
 
-export async function markAsPaid(id: string, payload: MarkPaidPayload): Promise<Payment> {
-  const { data, error } = await supabase
+// ==========================================
+// 2. UPDATE & STATUS HELPERS (DITAMBAHKAN)
+// ==========================================
+export async function updateInvoice(id: string, payload: UpdateInvoicePayload) {
+  const { error } = await supabase
+    .from("payments")
+    .update({
+      amount: payload.amount,
+      due_date: payload.due_date,
+      period: payload.period,
+      discount: payload.discount,
+      late_fee: payload.late_fee,
+      notes: payload.notes,
+    })
+    .eq("id", id);
+  if (error) throw error;
+}
+
+export async function markAsPaid(id: string, payload: MarkPaidPayload) {
+  const { error } = await supabase
     .from("payments")
     .update({
       status: "lunas",
       payment_date: payload.payment_date,
       method: payload.method,
-      notes: payload.notes ?? null,
+      notes: payload.notes,
       paid_at: new Date().toISOString(),
     })
-    .eq("id", id)
-    .select(PAYMENT_SELECT)
-    .single();
+    .eq("id", id);
   if (error) throw error;
-  return data as unknown as Payment;
 }
 
-export async function cancelInvoice(id: string, reason?: string): Promise<Payment> {
-  const { data, error } = await supabase
-    .from("payments")
-    .update({ status: "batal", notes: reason ?? null })
-    .eq("id", id)
-    .select(PAYMENT_SELECT)
-    .single();
-  if (error) throw error;
-  return data as unknown as Payment;
-}
-
-// ============ STUDENT FEE ============
-export async function getStudentFees(studentId: string): Promise<StudentFee[]> {
-  const { data, error } = await supabase
-    .from("student_fees")
-    .select("*")
-    .eq("student_id", studentId)
-    .order("effective_from", { ascending: false });
-  if (error) throw error;
-  return (data ?? []) as StudentFee[];
-}
-
-export const fetchStudentFees = getStudentFees;
-
-export async function upsertStudentFee(payload: {
-  id?: string;
-  student_id: string;
-  class_id: string | null;
-  amount: number;
-  period_type: PeriodType;
-  effective_from: string;
-  effective_to?: string | null;
-  notes?: string | null;
-}): Promise<StudentFee> {
-  if (payload.id) {
-    const { data, error } = await supabase
-      .from("student_fees")
-      .update(payload)
-      .eq("id", payload.id)
-      .select()
-      .single();
-    if (error) throw error;
-    return data as StudentFee;
+// ==========================================
+// 3. PREVIEW & GENERATE LOGIC
+// ==========================================
+function normalizeGenerateParams(params: GenerateInvoiceParams | string): { month: number; year: number } {
+  if (typeof params === "string") {
+    const [year, month] = params.split("-").map(Number);
+    return { year, month };
   }
-  const { data, error } = await supabase
-    .from("student_fees")
-    .insert(payload)
-    .select()
-    .single();
-  if (error) throw error;
-  return data as StudentFee;
+  return params;
 }
 
-export async function deleteStudentFee(id: string): Promise<void> {
-  const { error } = await supabase.from("student_fees").delete().eq("id", id);
-  if (error) throw error;
-}
-
-// ============ HELPER ============
-const EMPTY_STUDENT: Student = {
-  id: "",
-  name: "",
-  grade_level: null,
-  parent_name: null,
-  parent_phone: null,
-};
-
-function completePreviewRow(r: {
-  student_id: string;
-  student_name: string;
-  student?: Student | null;
-  class_id: string | null;
-  class_name: string;
-  classes?: { id: string; name: string }[];
-  period_type: PeriodType;
-  periodType?: PeriodType;
-  base_amount: number;
-  session_count: number | null;
-  sessionsCount?: number | null;
-  total_amount: number;
-  amount?: number;
-  already_exists: boolean;
-  reason_skip: string | null;
-  skipReason?: string | null;
-  selected: boolean;
-}): GeneratePreviewRow {
+function completePreviewRow(row: any): GeneratePreviewRow {
   return {
-    student_id: r.student_id,
-    student_name: r.student_name,
-    student: r.student ?? EMPTY_STUDENT,
-    class_id: r.class_id,
-    class_name: r.class_name,
-    classes: r.classes ?? [],
-    period_type: r.period_type,
-    periodType: r.periodType ?? r.period_type,
-    base_amount: r.base_amount,
-    session_count: r.session_count,
-    sessionsCount: r.sessionsCount ?? r.session_count,
-    total_amount: r.total_amount,
-    amount: r.amount ?? r.total_amount,
-    already_exists: r.already_exists,
-    reason_skip: r.reason_skip,
-    skipReason: r.skipReason ?? r.reason_skip,
-    selected: r.selected,
+    ...row,
+    periodType: row.period_type,
+    sessionsCount: row.session_count,
+    skipReason: row.reason_skip,
+    amount: row.total_amount ?? row.base_amount,
   };
 }
 
-// ============ GENERATE (preview) ============
-/**
- * ✅ Terima `string "YYYY-MM"` ATAU `{ month, year }`.
- * Ini yang membuat `GenerateInvoiceModal` (yang kirim string) tetap jalan.
- */
-export async function prepareMonthlyInvoices(
-  params: GenerateInvoiceParams | string,
-): Promise<GeneratePreviewRow[]> {
-  const { month, year } = normalizeGenerateParams(params);
-  const period = `${year}-${String(month).padStart(2, "0")}`;
-  const periodStart = periodToStartDate(period);
-  const periodEnd = periodToEndDate(period);
+export async function prepareMonthlyInvoices(params: GenerateInvoiceParams | string) {
+  const { year, month } = normalizeGenerateParams(params);
+  const periodStr = `${year}-${String(month).padStart(2, "0")}`;
 
-  const { data: students, error: errS } = await supabase
+  const { data: students, error: errStudents } = await supabase
     .from("students")
-    .select("id, name, grade_level, parent_name, parent_phone")
-    .eq("status", "aktif");
-  if (errS) throw errS;
-  if (!students?.length) return [];
+    .select(`
+      id,
+      name,
+      grade_level,
+      parent_name,
+      parent_phone,
+      student_fees!inner (
+        id,
+        class_id,
+        amount,
+        period_type,
+        effective_from,
+        effective_to
+      ),
+      classes:class_students (
+        class_id,
+        classes (
+          id,
+          name
+        )
+      )
+    `);
 
-  const { data: cs, error: errCS } = await supabase
-    .from("class_students")
-    .select("student_id, class_id, classes:classes(id, name, subject, day_of_week, price, type)")
-    .in("student_id", students.map((s) => s.id));
-  if (errCS) throw errCS;
+  if (errStudents) throw errStudents;
 
-  const { data: fees, error: errF } = await supabase
-    .from("student_fees")
-    .select("*")
-    .in("student_id", students.map((s) => s.id))
-    .lte("effective_from", periodEnd)
-    .or(`effective_to.is.null,effective_to.gte.${periodStart}`);
-  if (errF) throw errF;
-  const feeRows = (fees ?? []) as StudentFee[];
-
-  const { data: existing, error: errE } = await supabase
+  const { data: existingInvoices } = await supabase
     .from("payments")
-    .select("student_id")
-    .eq("period", period);
-  if (errE) throw errE;
-  const existsSet = new Set((existing ?? []).map((r) => r.student_id));
+    .select("student_id, invoice_no")
+    .eq("period", periodStr);
 
-  const rows: GeneratePreviewRow[] = [];
+  const existingMap = new Map(existingInvoices?.map((inv: any) => [inv.student_id, inv.invoice_no]) || []);
 
-  for (const student of students) {
-    const studentClasses = (cs ?? []).filter((r) => r.student_id === student.id);
+  const rows: GeneratePreviewRow[] = (students || []).map((s: any) => {
+    const fee = s.student_fees?.[0] || {};
+    const classes = s.classes?.map((c: any) => c.classes) || [];
+    const alreadyExists = existingMap.has(s.id);
 
-    if (!studentClasses.length) {
-      rows.push(
-        completePreviewRow({
-          student_id: student.id,
-          student_name: student.name,
-          student,
-          class_id: null,
-          class_name: "—",
-          classes: [],
-          period_type: "bulanan",
-          base_amount: 0,
-          session_count: null,
-          total_amount: 0,
-          already_exists: false,
-          reason_skip: "Belum terdaftar di kelas manapun",
-          selected: false,
-        }),
-      );
-      continue;
-    }
+    let skipReason = null;
+    if (alreadyExists) skipReason = "Sudah ada invoice";
 
-    let totalAmount = 0;
-    let chosenPeriodType: PeriodType = "bulanan";
-    let hasValid = false;
-    let sessionCountSum: number | null = null;
-    const classNames: string[] = [];
-    const classRefs: { id: string; name: string }[] = [];
+    const baseAmount = fee.amount || 0;
+    const sessionCount = fee.period_type === "per-sesi" ? 0 : null; 
 
-    for (const sc of studentClasses) {
-      const cls = sc.classes as unknown as {
-        id: string;
-        name: string;
-        subject: string;
-        day_of_week: string;
-        price: number;
-        type: string;
-      } | null;
-      if (!cls) continue;
-
-      const specificFee = feeRows.find(
-        (f) => f.student_id === student.id && f.class_id === cls.id,
-      );
-      const globalFee = feeRows.find(
-        (f) => f.student_id === student.id && f.class_id === null,
-      );
-      const fee = specificFee ?? globalFee;
-
-      const periodType: PeriodType = fee?.period_type ?? "bulanan";
-      const baseAmount = Number(fee?.amount ?? cls.price ?? 0);
-
-      if (periodType === "per-sesi") {
-        const count = countDayOfWeekInMonth(year, month, cls.day_of_week);
-        totalAmount += baseAmount * count;
-        sessionCountSum = (sessionCountSum ?? 0) + count;
-        chosenPeriodType = "per-sesi";
-      } else {
-        totalAmount += baseAmount;
-      }
-      if (baseAmount > 0) hasValid = true;
-      classNames.push(cls.name);
-      classRefs.push({ id: cls.id, name: cls.name });
-    }
-
-    if (!hasValid) {
-      rows.push(
-        completePreviewRow({
-          student_id: student.id,
-          student_name: student.name,
-          student,
-          class_id: null,
-          class_name: classNames.join(", "),
-          classes: classRefs,
-          period_type: chosenPeriodType,
-          base_amount: 0,
-          session_count: sessionCountSum,
-          total_amount: 0,
-          already_exists: false,
-          reason_skip: "Tarif belum diset (kelas / student_fees)",
-          selected: false,
-        }),
-      );
-      continue;
-    }
-
-    const duplicate = existsSet.has(student.id);
-    rows.push(
-      completePreviewRow({
-        student_id: student.id,
-        student_name: student.name,
-        student,
-        class_id: studentClasses[0].class_id,
-        class_name: classNames.join(", "),
-        classes: classRefs,
-        period_type: chosenPeriodType,
-        base_amount: totalAmount,
-        session_count: sessionCountSum,
-        total_amount: totalAmount,
-        already_exists: duplicate,
-        reason_skip: duplicate ? "Invoice periode ini sudah ada" : null,
-        selected: !duplicate,
-      }),
-    );
-  }
+    return completePreviewRow({
+      student_id: s.id,
+      student_name: s.name,
+      student: {
+        id: s.id,
+        name: s.name,
+        grade_level: s.grade_level,
+        parent_name: s.parent_name,
+        parent_phone: s.parent_phone,
+      },
+      class_id: fee.class_id || classes[0]?.id || null,
+      class_name: classes[0]?.name || "Umum",
+      classes: classes,
+      period_type: fee.period_type || "bulanan",
+      base_amount: baseAmount,
+      session_count: sessionCount,
+      total_amount: baseAmount,
+      already_exists: alreadyExists,
+      reason_skip: skipReason,
+      selected: !alreadyExists,
+    });
+  });
 
   return rows;
 }
 
-/** Alias → prepareMonthlyInvoices (terima string atau object) */
 export const buildGeneratePreview = prepareMonthlyInvoices;
 
-/**
- * ✅ generateClassInvoices — fleksibel:
- *   - 1 argumen: rows array
- *   - 1 argumen: object apa pun (mis. { class_id, month, year })
- *   - 2 argumen: (params, rows)
- */
-export async function generateClassInvoices(
-  arg1: unknown,
-  arg2?: GeneratePreviewRow[],
-): Promise<GenerateResult> {
-  let params: GenerateInvoiceParams | string = normalizeGenerateParams(arg1);
-  let rows: GeneratePreviewRow[] = [];
-
-  if (Array.isArray(arg1)) {
-    rows = arg1 as GeneratePreviewRow[];
-  } else if (arg1 && typeof arg1 === "object") {
-    const obj = arg1 as Record<string, unknown>;
-    if (Array.isArray(obj.rows)) rows = obj.rows as GeneratePreviewRow[];
-    if (arg2) rows = arg2;
-  } else if (arg2) {
-    rows = arg2;
-  }
-
-  return generateMonthlyInvoices(params, rows);
-}
-
-// ============ GENERATE (eksekusi) ============
-/**
- * ✅ Terima `string "YYYY-MM"` ATAU `{ month, year }` sebagai params.
- * ✅ Terima `dueDate` sebagai argumen ke-3 (opsional, format "YYYY-MM-DD").
- */
 export async function generateMonthlyInvoices(
   params: GenerateInvoiceParams | string,
   rows: GeneratePreviewRow[],
-  dueDateOverride?: string,
-): Promise<GenerateResult> {
-  const { month, year } = normalizeGenerateParams(params);
-  const period = `${year}-${String(month).padStart(2, "0")}`;
-  const dueDate = dueDateOverride || periodToEndDate(period);
+  dueDateOverride?: string
+) {
+  const { year, month } = normalizeGenerateParams(params);
+  const periodStr = `${year}-${String(month).padStart(2, "0")}`;
+  const dueDate = dueDateOverride || `${year}-${String(month).padStart(2, "0")}-10`;
 
-  const prefix = invoicePrefix(year, month);
-  const { data: lastInv, error: errLast } = await supabase
+  let created = 0;
+  const errors: string[] = [];
+  const invoices: { student_id: string; invoice_no: string }[] = [];
+
+  const { data: lastInvoice } = await supabase
     .from("payments")
     .select("invoice_no")
-    .like("invoice_no", `${prefix}%`)
+    .like("invoice_no", `INV/${year}/${String(month).padStart(2, "0")}/%`)
     .order("invoice_no", { ascending: false })
     .limit(1)
-    .maybeSingle();
-  if (errLast) throw errLast;
+    .single();
 
-  let counter = 0;
-  if (lastInv?.invoice_no) {
-    const parts = lastInv.invoice_no.split("/");
-    counter = parseInt(parts[parts.length - 1] ?? "0", 10) || 0;
+  let nextNum = 1;
+  if (lastInvoice && lastInvoice.invoice_no) {
+    const parts = lastInvoice.invoice_no.split("/");
+    if (parts.length === 4) {
+      nextNum = parseInt(parts[3], 10) + 1;
+    }
   }
 
-  const toInsert = rows.filter((r) => r.selected && !r.already_exists && !r.reason_skip);
-  if (!toInsert.length) {
-    return { created: 0, skipped: rows.length, invoices: [], errors: [] };
-  }
+  for (const row of rows) {
+    if (!row.selected || row.already_exists) continue;
 
-  const payloads = toInsert.map((r) => {
-    counter += 1;
-    return {
-      student_id: r.student_id,
-      amount: r.amount,
-      original_amount: r.amount,
-      discount: 0,
-      late_fee: 0,
-      payment_date: periodToStartDate(period),
-      period,
+    const invoiceNo = `INV/${year}/${String(month).padStart(2, "0")}/${String(nextNum).padStart(4, "0")}`;
+    nextNum++;
+
+    const { error } = await supabase.from("payments").insert({
+      student_id: row.student_id,
+      amount: row.amount,
+      original_amount: row.amount,
+      period: periodStr,
       due_date: dueDate,
-      status: "tagihan" as PaymentStatus,
-      method: null,
-      paid_at: null,
-      invoice_no: buildInvoiceNo(year, month, counter),
-      notes:
-        r.periodType === "per-sesi"
-          ? `Tagihan per-sesi (${r.sessionsCount} sesi)`
-          : null,
+      status: "tagihan",
+      invoice_no: invoiceNo,
+      notes: row.periodType === "per-sesi" ? `Tagihan per-sesi (${row.sessionsCount} sesi)` : null,
+    });
+
+    if (error) {
+      errors.push(`Gagal membuat invoice untuk ${row.student_name}: ${error.message}`);
+    } else {
+      created++;
+      invoices.push({ student_id: row.student_id, invoice_no: invoiceNo });
+    }
+  }
+
+  return { created, skipped: rows.length - created, invoices, errors };
+}
+
+export async function generateClassInvoices(arg1: unknown, arg2?: any) {
+  let params: GenerateClassInvoiceParams;
+  if (typeof arg1 === "object" && arg1 !== null && "class_id" in arg1) {
+    params = arg1 as GenerateClassInvoiceParams;
+  } else {
+    params = {
+      class_id: arg1 as string,
+      month: arg2 as number,
+      year: (arg2 as any)?.year || new Date().getFullYear(),
     };
-  });
+  }
+
+  const { class_id, month, year } = params;
+  const periodStr = `${year}-${String(month).padStart(2, "0")}`;
+  const dueDate = `${year}-${String(month).padStart(2, "0")}-10`;
+
+  const { data: classStudents, error: errCS } = await supabase
+    .from("class_students")
+    .select(`
+      student_id,
+      students (
+        id, name, parent_name, parent_phone, grade_level,
+        student_fees!inner (amount, period_type)
+      )
+    `)
+    .eq("class_id", class_id);
+
+  if (errCS) throw errCS;
+
+  let created = 0;
+  const errors: string[] = [];
+  const invoices: { student_id: string; invoice_no: string }[] = [];
+
+  const { data: lastInvoice } = await supabase
+    .from("payments")
+    .select("invoice_no")
+    .like("invoice_no", `INV/${year}/${String(month).padStart(2, "0")}/%`)
+    .order("invoice_no", { ascending: false })
+    .limit(1)
+    .single();
+
+  let nextNum = 1;
+  if (lastInvoice && lastInvoice.invoice_no) {
+    const parts = lastInvoice.invoice_no.split("/");
+    if (parts.length === 4) nextNum = parseInt(parts[3], 10) + 1;
+  }
+
+  for (const cs of classStudents || []) {
+    const s = cs.students as any;
+    const fee = s.student_fees?.[0] || {};
+    const amount = fee.amount || 0;
+
+    const invoiceNo = `INV/${year}/${String(month).padStart(2, "0")}/${String(nextNum).padStart(4, "0")}`;
+    nextNum++;
+
+    const { error } = await supabase.from("payments").insert({
+      student_id: s.id,
+      amount: amount,
+      original_amount: amount,
+      period: periodStr,
+      due_date: dueDate,
+      status: "tagihan",
+      invoice_no: invoiceNo,
+    });
+
+    if (error) {
+      errors.push(`Gagal: ${s.name} - ${error.message}`);
+    } else {
+      created++;
+      invoices.push({ student_id: s.id, invoice_no: invoiceNo });
+    }
+  }
+
+  return { created, skipped: 0, invoices, errors };
+}
+
+// ==========================================
+// 4. MANUAL INVOICE
+// ==========================================
+export async function createManualInvoice(payload: {
+  student_id: string;
+  amount: number;
+  period: string;
+  due_date: string;
+  notes?: string | null;
+}) {
+  const [year, month] = payload.period.split("-");
+  
+  const { data: lastInvoice } = await supabase
+    .from("payments")
+    .select("invoice_no")
+    .like("invoice_no", `INV/${year}/${month}/%`)
+    .order("invoice_no", { ascending: false })
+    .limit(1)
+    .single();
+
+  let nextNum = 1;
+  if (lastInvoice && lastInvoice.invoice_no) {
+    const parts = lastInvoice.invoice_no.split("/");
+    if (parts.length === 4) {
+      nextNum = parseInt(parts[3], 10) + 1;
+    }
+  }
+  
+  const invoiceNo = `INV/${year}/${month}/${String(nextNum).padStart(4, "0")}`;
 
   const { data, error } = await supabase
     .from("payments")
-    .insert(payloads)
-    .select("student_id, invoice_no");
-  if (error) throw error;
+    .insert({
+      student_id: payload.student_id,
+      amount: payload.amount,
+      original_amount: payload.amount,
+      period: payload.period,
+      due_date: payload.due_date,
+      notes: payload.notes,
+      status: "tagihan",
+      invoice_no: invoiceNo,
+    })
+    .select()
+    .single();
 
-  return {
-    created: data?.length ?? 0,
-    skipped: rows.length - toInsert.length,
-    invoices: (data ?? []) as { student_id: string; invoice_no: string }[],
-    errors: [],
-  };
+  if (error) throw error;
+  return data;
 }
