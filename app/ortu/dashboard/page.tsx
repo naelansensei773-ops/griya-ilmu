@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  Users, CalendarCheck, Wallet, ArrowRight, AlertTriangle, GraduationCap,
+  Users, CalendarCheck, Wallet, ArrowRight, AlertTriangle, GraduationCap, Info
 } from "lucide-react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
@@ -36,7 +36,6 @@ export default function ParentDashboardHome() {
 
         const enriched = await Promise.all(
           kids.map(async (k): Promise<ChildSummary> => {
-            // Absensi bulan ini
             const now = new Date();
             const start = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
             const { data: att } = await supabase
@@ -50,7 +49,6 @@ export default function ParentDashboardHome() {
             const totalSesi = rows.length;
             const attendanceRate = totalSesi > 0 ? Math.round((totalHadir / totalSesi) * 100) : null;
 
-            // Tagihan belum lunas
             const { data: pays } = await supabase
               .from("payments")
               .select("*")
@@ -63,8 +61,7 @@ export default function ParentDashboardHome() {
               (s, p) => s + Number(p.amount) - Number(p.discount ?? 0) + Number(p.late_fee ?? 0),
               0,
             );
-            const lastPayment =
-              paymentRows.find((p) => p.status === "lunas") ?? null;
+            const lastPayment = paymentRows.find((p) => p.status === "lunas") ?? null;
 
             return {
               ...k,
@@ -91,17 +88,15 @@ export default function ParentDashboardHome() {
     [children],
   );
 
-  if (loading) {
-    return <div className="p-6 text-slate-500">Memuat dashboard...</div>;
-  }
+  if (loading) return <div className="p-6 text-slate-500">Memuat dashboard...</div>;
 
   if (children.length === 0) {
     return (
       <div className="p-6">
-        <div className="glass rounded-2xl p-8 text-center">
+        <div className="clay rounded-2xl p-8 text-center">
           <Users size={40} className="mx-auto text-indigo-500 mb-3" />
           <h2 className="text-lg font-bold text-slate-800 mb-2">Belum Ada Data Anak</h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-600">
             Nomor WA Anda belum terdaftar pada data siswa. Hubungi admin untuk mendaftarkan anak.
           </p>
         </div>
@@ -119,32 +114,31 @@ export default function ParentDashboardHome() {
       {totalUnpaidAll > 0 && (
         <motion.div
           initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
-          className="mb-4 flex items-start gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30"
+          className="mb-4 flex items-start gap-3 p-4 rounded-xl bg-amber-100 border border-amber-200"
         >
           <AlertTriangle size={18} className="text-amber-600 mt-0.5 flex-shrink-0" />
           <div className="flex-1">
-            <p className="text-sm text-amber-700 font-medium">Ada tagihan belum lunas</p>
-            <p className="text-xs text-amber-600/80 mt-0.5">
+            <p className="text-sm text-amber-800 font-semibold">Ada tagihan belum lunas</p>
+            <p className="text-xs text-amber-700 mt-0.5">
               Total {formatRupiah(totalUnpaidAll)} dari {children.reduce((s, c) => s + c.unpaidCount, 0)} tagihan.
             </p>
           </div>
-          <Link href="/ortu/dashboard/pembayaran" className="text-xs text-amber-600 hover:text-amber-700 flex items-center gap-1 whitespace-nowrap">
+          <Link href="/ortu/dashboard/pembayaran" className="text-xs text-amber-800 hover:text-amber-900 font-bold flex items-center gap-1 whitespace-nowrap">
             Lihat <ArrowRight size={12} />
           </Link>
         </motion.div>
       )}
 
-      {/* Anak selector */}
       {children.length > 1 && (
         <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
           {children.map((c, i) => (
             <button
               key={c.id}
               onClick={() => setActiveIdx(i)}
-              className={`px-4 py-2 rounded-xl text-sm whitespace-nowrap transition ${
+              className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition ${
                 i === activeIdx
-                  ? "bg-blue-500/20 text-indigo-700 border border-blue-500/40"
-                  : "glass-input text-slate-500"
+                  ? "bg-indigo-500 text-white shadow-md"
+                  : "clay-input text-slate-600"
               }`}
             >
               {c.name}
@@ -159,19 +153,18 @@ export default function ParentDashboardHome() {
           initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           className="space-y-4"
         >
-          {/* Kartu anak */}
-          <div className="glass rounded-2xl p-5">
+          <div className="clay rounded-2xl p-5">
             <div className="flex items-start justify-between mb-3">
               <div>
                 <h2 className="text-lg font-bold text-slate-800">{active.name}</h2>
-                <p className="text-xs text-indigo-600">{active.grade_level ?? "â€”"} â€¢ {active.status ?? "â€”"}</p>
+                <p className="text-xs text-indigo-600 font-semibold">{active.grade_level ?? "—"} • {active.status ?? "—"}</p>
               </div>
-              <GraduationCap className="text-indigo-500" size={28} />
+              <GraduationCap className="text-indigo-400" size={28} />
             </div>
             <div className="flex flex-wrap gap-2">
-              {active.classes.map((c) => (
-                <span key={c.id} className="text-[11px] px-2 py-1 rounded-lg bg-slate-100/60 border border-slate-200/60 text-slate-600">
-                  {c.name}
+              {active.classes.map((c: any) => (
+                <span key={c.id} className="text-[11px] px-2 py-1 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-700 font-medium">
+                  {c.program?.name ?? "Program"} - {c.name}
                 </span>
               ))}
               {active.classes.length === 0 && (
@@ -180,11 +173,10 @@ export default function ParentDashboardHome() {
             </div>
           </div>
 
-          {/* Statistik */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div className="glass rounded-2xl p-4">
+            <div className="clay rounded-2xl p-4">
               <div className="flex items-center gap-2 text-indigo-600 mb-2">
-                <CalendarCheck size={16} /> <span className="text-xs uppercase tracking-wider">Kehadiran Bulan Ini</span>
+                <CalendarCheck size={16} /> <span className="text-xs font-bold uppercase tracking-wider">Kehadiran Bulan Ini</span>
               </div>
               {active.attendanceRate === null ? (
                 <p className="text-sm text-slate-500">Belum ada sesi</p>
@@ -196,37 +188,37 @@ export default function ParentDashboardHome() {
                   </p>
                 </>
               )}
-              <Link href="/ortu/dashboard/absensi" className="mt-2 text-[11px] text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+              <Link href="/ortu/dashboard/absensi" className="mt-2 text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1">
                 Detail <ArrowRight size={10} />
               </Link>
             </div>
 
-            <div className="glass rounded-2xl p-4">
-              <div className="flex items-center gap-2 text-emerald-300 mb-2">
-                <Wallet size={16} /> <span className="text-xs uppercase tracking-wider">Tagihan Belum Lunas</span>
+            <div className="clay rounded-2xl p-4">
+              <div className="flex items-center gap-2 text-emerald-600 mb-2">
+                <Wallet size={16} /> <span className="text-xs font-bold uppercase tracking-wider">Tagihan Belum Lunas</span>
               </div>
               {active.unpaidTotal > 0 ? (
                 <>
-                  <p className="text-2xl font-bold text-rose-600">{formatRupiah(active.unpaidTotal)}</p>
+                  <p className="text-2xl font-bold text-rose-500">{formatRupiah(active.unpaidTotal)}</p>
                   <p className="text-xs text-slate-500 mt-1">{active.unpaidCount} tagihan</p>
                 </>
               ) : (
-                <p className="text-sm text-emerald-600">âœ“ Lunas semua</p>
+                <p className="text-sm text-emerald-600 font-semibold">✓ Lunas semua</p>
               )}
-              <Link href="/ortu/dashboard/pembayaran" className="mt-2 text-[11px] text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+              <Link href="/ortu/dashboard/pembayaran" className="mt-2 text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1">
                 Detail <ArrowRight size={10} />
               </Link>
             </div>
 
-            <div className="glass rounded-2xl p-4">
+            <div className="clay rounded-2xl p-4">
               <div className="flex items-center gap-2 text-purple-600 mb-2">
-                <Wallet size={16} /> <span className="text-xs uppercase tracking-wider">Pembayaran Terakhir</span>
+                <Wallet size={16} /> <span className="text-xs font-bold uppercase tracking-wider">Pembayaran Terakhir</span>
               </div>
               {active.lastPayment ? (
                 <>
-                  <p className="text-sm font-semibold text-slate-800">{formatRupiah(active.lastPayment.amount)}</p>
+                  <p className="text-sm font-bold text-slate-800">{formatRupiah(active.lastPayment.amount)}</p>
                   <p className="text-xs text-slate-500 mt-1">
-                    {formatPeriod(active.lastPayment.period)} â€¢ {formatDate(active.lastPayment.paid_at)}
+                    {formatPeriod(active.lastPayment.period)} • {formatDate(active.lastPayment.paid_at)}
                   </p>
                 </>
               ) : (
@@ -235,19 +227,18 @@ export default function ParentDashboardHome() {
             </div>
           </div>
 
-          {/* Quick actions */}
           <div className="grid grid-cols-3 gap-2">
-            <Link href="/ortu/dashboard/absensi" className="glass rounded-xl p-3 text-center hover:border-blue-500/40 transition">
+            <Link href="/ortu/dashboard/absensi" className="clay rounded-xl p-3 text-center hover:-translate-y-1 transition">
               <CalendarCheck className="mx-auto text-indigo-500 mb-1" size={20} />
-              <p className="text-xs text-slate-600">Absensi</p>
+              <p className="text-xs text-slate-700 font-medium">Absensi</p>
             </Link>
-            <Link href="/ortu/dashboard/pembayaran" className="glass rounded-xl p-3 text-center hover:border-blue-500/40 transition">
-              <Wallet className="mx-auto text-emerald-600 mb-1" size={20} />
-              <p className="text-xs text-slate-600">Tagihan</p>
+            <Link href="/ortu/dashboard/pembayaran" className="clay rounded-xl p-3 text-center hover:-translate-y-1 transition">
+              <Wallet className="mx-auto text-emerald-500 mb-1" size={20} />
+              <p className="text-xs text-slate-700 font-medium">Tagihan</p>
             </Link>
-            <Link href="/ortu/dashboard/informasi" className="glass rounded-xl p-3 text-center hover:border-blue-500/40 transition">
-              <Info className="mx-auto text-purple-600 mb-1" size={20} />
-              <p className="text-xs text-slate-600">Info</p>
+            <Link href="/ortu/dashboard/informasi" className="clay rounded-xl p-3 text-center hover:-translate-y-1 transition">
+              <Info className="mx-auto text-purple-500 mb-1" size={20} />
+              <p className="text-xs text-slate-700 font-medium">Info</p>
             </Link>
           </div>
         </motion.div>
@@ -255,6 +246,3 @@ export default function ParentDashboardHome() {
     </div>
   );
 }
-
-// fallback kecil agar tidak perlu import terpisah
-import { Info } from "lucide-react";

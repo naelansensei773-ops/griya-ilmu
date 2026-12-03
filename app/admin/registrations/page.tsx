@@ -1,153 +1,145 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { MessageCircle, Trash2, CheckCircle2, Clock } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
-import { waLink } from "@/lib/payments";
+import { MessageCircle, CheckCircle2, Clock, Trash2, Phone } from "lucide-react";
+import { getRegistrations, updateRegistrationStatus, acceptRegistration, deleteRegistration, type RegistrationRow } from "@/lib/services/registrationService";
+import { waLink } from "@/lib/config";
+import { formatDate } from "@/lib/utils/format";
 
-type Registration = {
-  id: string;
-  student_name: string;
-  grade_level: string | null;
-  parent_name: string;
-  phone: string;
-  address: string | null;
-  notes: string | null;
-  status: string;
-  created_at: string;
-};
+const TABS = [
+  { key: "pending", label: "Pending", icon: Clock },
+  { key: "dihubungi", label: "Dihubungi", icon: Phone },
+  { key: "diterima_selesai", label: "Diterima / Selesai", icon: CheckCircle2 },
+] as const;
 
-export default function RegistrationsPage() {
-  return (
-    <Suspense fallback={<div className="p-6 text-slate-500">Memuat...</div>}>
-      <RegistrationsContent />
-    </Suspense>
-  );
-}
-
-function RegistrationsContent() {
-  const supabase = createClient();
-  const [data, setData] = useState<Registration[]>([]);
+export default function AdminRegistrationsPage() {
+  const [items, setItems] = useState<RegistrationRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState<"pending" | "dihubungi" | "diterima_selesai">("pending");
+  const [processing, setProcessing] = useState<string | null>(null);
 
-  async function loadData() {
+  async function load() {
     setLoading(true);
-    const { data: res, error } = await supabase
-      .from("registrations")
-      .select("*")
-      .order("created_at", { ascending: false });
+    try {
+      setItems(await getRegistrations());
+    } catch (err: any) {
+      toast.error("Gagal memuat: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => { load(); }, []);
+
+  const filtered = items.filter((i) => i.status === activeTab);
+
+  async function handleHubungi(item: RegistrationRow) {
+    const msg = `Halo Bapak/Ibu ${item.parent_name}, kami dari Griya Ilmu ingin mengonfirmasi pendaftaran ananda ${item.student_name} untuk kelas ${item.class?.name}.`;
+    window.open(waLink(msg), "_blank");
     
-    if (error) toast.error(error.message);
-    else setData(res ?? []);
-    setLoading(false);
+    if (item.status === "pending") {
+      try {
+        await updateRegistrationStatus(item.id, "dihubungi");
+        toast.success("Status diubah ke Dihubungi");
+        load();
+      } catch (err: any) {
+        toast.error("Gagal update status: " + err.message);
+      }
+    }
   }
 
-  async function updateStatus(id: string, newStatus: string) {
-    const { error } = await supabase
-      .from("registrations")
-      .update({ status: newStatus })
-      .eq("id", id);
-    
-    if (error) return toast.error(error.message);
-    toast.success("Status diperbarui");
-    loadData();
+  async function handleTerima(item: RegistrationRow) {
+    if (!confirm(`Terima ${item.student_name} sebagai siswa dan masukkan ke kelas?`)) return;
+    setProcessing(item.id);
+    try {
+      await acceptRegistration(item);
+      toast.success("Siswa berhasil diterima & didaftarkan ke kelas");
+      load();
+    } catch (err: any) {
+      toast.error("Gagal: " + err.message);
+    } finally {
+      setProcessing(null);
+    }
   }
 
-  async function handleDelete(id: string, name: string) {
-    if (!confirm(`Hapus data pendaftaran "${name}"?`)) return;
-    const { error } = await supabase.from("registrations").delete().eq("id", id);
-    if (error) return toast.error(error.message);
-    toast.success("Data dihapus");
-    loadData();
+  async function handleDelete(id: string) {
+    if (!confirm("Hapus data pendaftaran ini?")) return;
+    try {
+      await deleteRegistration(id);
+      toast.success("Data dihapus");
+      load();
+    } catch (err: any) {
+      toast.error("Gagal: " + err.message);
+    }
   }
-
-  useEffect(() => {
-    loadData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
-    <div>
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-800 mb-1">Pendaftar Baru</h1>
-        <p className="text-slate-500 text-sm">Daftar calon siswa dari formulir online</p>
+    <div className="p-6">
+      <div className="mb-5">
+        <h1 className="text-2xl font-bold text-slate-800">Pendaftar</h1>
+        <p className="text-sm text-slate-500 mt-1">Kelola pendaftaran calon siswa baru.</p>
       </div>
 
-      <div className="glass rounded-2xl overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px] glass-table">
-            <thead>
-              <tr>
-                <th className="p-4 text-left">Tanggal</th>
-                <th className="p-4 text-left">Nama Anak</th>
-                <th className="p-4 text-left">Ortu & WA</th>
-                <th className="p-4 text-left">Catatan</th>
-                <th className="p-4 text-left">Status</th>
-                <th className="p-4 text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {loading && (
-                <tr><td colSpan={6} className="p-6 text-center text-slate-500 text-sm">Memuat data...</td></tr>
-              )}
-              {!loading && data.length === 0 && (
-                <tr><td colSpan={6} className="p-8 text-center text-slate-500 text-sm">Belum ada pendaftar baru.</td></tr>
-              )}
-              {!loading && data.map((r) => (
-                <tr key={r.id}>
-                  <td className="p-4 text-sm text-slate-500 whitespace-nowrap">
-                    {new Date(r.created_at).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })}
-                  </td>
-                  <td className="p-4 text-sm">
-                    <div className="font-medium text-slate-800">{r.student_name}</div>
-                    <div className="text-xs text-slate-500">{r.grade_level}</div>
-                  </td>
-                  <td className="p-4 text-sm">
-                    <div className="text-slate-800">{r.parent_name}</div>
-                    <div className="text-xs text-emerald-600">{r.phone}</div>
-                  </td>
-                  <td className="p-4 text-sm text-slate-500 max-w-[200px] truncate" title={r.notes || ""}>
-                    {r.notes || "-"}
-                  </td>
-                  <td className="p-4 text-sm">
-                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium border ${
-                      r.status === "pending" ? "bg-orange-500/15 text-orange-300 border-orange-500/30" :
-                      r.status === "dihubungi" ? "bg-blue-500/15 text-indigo-600 border-blue-500/30" :
-                      "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
-                    }`}>
-                      {r.status === "pending" ? <Clock size={12}/> : <CheckCircle2 size={12}/>}
-                      {r.status.toUpperCase()}
-                    </span>
-                  </td>
-                  <td className="p-4 text-sm text-right whitespace-nowrap">
-                    <a
-                      href={waLink(r.phone, `Halo Bapak/Ibu ${r.parent_name}, kami dari Griya Ilmu ingin menindaklanjuti pendaftaran ananda ${r.student_name}.`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-800 font-medium mr-2 transition-colors"
-                    >
-                      <MessageCircle size={12} /> Chat
-                    </a>
-                    <select
-                      className="text-xs bg-transparent border border-slate-600 rounded-lg px-2 py-1.5 text-slate-600 mr-2 cursor-pointer focus:outline-none"
-                      value={r.status}
-                      onChange={(e) => updateStatus(r.id, e.target.value)}
-                    >
-                      <option value="pending" className="bg-slate-800">Pending</option>
-                      <option value="dihubungi" className="bg-slate-800">Dihubungi</option>
-                      <option value="selesai" className="bg-slate-800">Selesai</option>
-                    </select>
-                    <button onClick={() => handleDelete(r.id, r.student_name)} className="text-rose-600 hover:text-rose-600 p-1.5 transition-colors">
-                      <Trash2 size={16} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <div className="flex gap-2 mb-5 overflow-x-auto pb-1">
+        {TABS.map((t) => {
+          const count = items.filter((i) => i.status === t.key).length;
+          const Icon = t.icon;
+          return (
+            <button
+              key={t.key}
+              onClick={() => setActiveTab(t.key)}
+              className={`px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 whitespace-nowrap transition ${
+                activeTab === t.key ? "bg-indigo-500 text-white shadow-md" : "clay-input text-slate-600"
+              }`}
+            >
+              <Icon size={16} /> {t.label} 
+              {count > 0 && <span className={`text-[10px] px-1.5 rounded-full ${activeTab === t.key ? "bg-white/20" : "bg-slate-200"}`}>{count}</span>}
+            </button>
+          );
+        })}
       </div>
+
+      {loading ? (
+        <div className="text-center py-16 text-slate-500">Memuat data...</div>
+      ) : filtered.length === 0 ? (
+        <div className="clay rounded-2xl p-10 text-center text-slate-500">Tidak ada pendaftar di tab ini.</div>
+      ) : (
+        <div className="space-y-3">
+          {filtered.map((item) => (
+            <div key={item.id} className="clay rounded-2xl p-5 flex flex-col md:flex-row md:items-center gap-4">
+              <div className="flex-1">
+                <h3 className="font-bold text-slate-800 text-lg">{item.student_name}</h3>
+                <p className="text-sm text-slate-600">Ortu: {item.parent_name} • {item.phone}</p>
+                <p className="text-xs text-indigo-600 mt-1 font-semibold">
+                  {item.class?.program?.name} - {item.class?.name}
+                </p>
+                <p className="text-xs text-slate-500 mt-1">Daftar: {formatDate(item.created_at)}</p>
+              </div>
+              
+              <div className="flex gap-2 shrink-0">
+                {item.status === "pending" && (
+                  <button onClick={() => handleHubungi(item)} className="px-4 py-2 rounded-xl bg-emerald-100 text-emerald-700 hover:bg-emerald-200 text-sm font-semibold flex items-center gap-2 transition">
+                    <MessageCircle size={16} /> Hubungi via WA
+                  </button>
+                )}
+                {item.status === "dihubungi" && (
+                  <button 
+                    onClick={() => handleTerima(item)} 
+                    disabled={processing === item.id}
+                    className="px-4 py-2 rounded-xl btn-primary text-sm flex items-center gap-2 disabled:opacity-50"
+                  >
+                    <CheckCircle2 size={16} /> {processing === item.id ? "Memproses..." : "Terima Siswa"}
+                  </button>
+                )}
+                <button onClick={() => handleDelete(item.id)} className="p-2 rounded-xl text-rose-500 hover:bg-rose-100 transition">
+                  <Trash2 size={18} />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

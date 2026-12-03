@@ -20,6 +20,7 @@ import {
   UserCog,
   CalendarCheck,
   Megaphone,
+  Package,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { SITE } from "@/lib/config";
@@ -30,6 +31,7 @@ const NAV = [
   { label: "Siswa", href: "/admin/students", icon: Users },
   { label: "Akun Ortu", href: "/admin/akun-ortu", icon: UserCog },
   { label: "Pengajar", href: "/admin/teachers", icon: GraduationCap },
+  { label: "Program", href: "/admin/programs", icon: Package },
   { label: "Kelas", href: "/admin/classes", icon: BookOpen },
   { label: "Sesi & Absensi", href: "/admin/sessions", icon: CalendarCheck },
   { label: "Pengumuman", href: "/admin/announcements", icon: Megaphone },
@@ -116,7 +118,7 @@ export default function AdminSidebar() {
                     transition-all duration-200
                     ${
                       active
-                        ? "bg-gradient-to-br from-indigo-400 to-indigo-600 text-slate-800 shadow-[4px_4px_10px_rgba(99,102,241,0.4),-3px_-3px_8px_rgba(255,255,255,0.6)]"
+                        ? "bg-gradient-to-br from-indigo-400 to-indigo-600 text-white shadow-[4px_4px_10px_rgba(99,102,241,0.4),-3px_-3px_8px_rgba(255,255,255,0.6)]"
                         : "text-slate-600 hover:text-slate-800 hover:bg-slate-100/70"
                     }
                   `}
@@ -125,7 +127,7 @@ export default function AdminSidebar() {
                     size={18}
                     className={
                       active
-                        ? "text-slate-800"
+                        ? "text-white"
                         : "text-slate-500 group-hover:text-indigo-500 transition-colors"
                     }
                   />

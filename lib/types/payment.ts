@@ -18,7 +18,7 @@ export type Payment = {
   discount: number | null;
   late_fee: number | null;
   payment_date: string;
-  period: string | null;
+  period: string | null; // Sekarang kita pakai ini untuk keterangan (misal: "Paket 10 Sesi - Des 2026")
   method: string | null;
   notes: string | null;
   status: PaymentStatus | null;
@@ -27,6 +27,7 @@ export type Payment = {
   invoice_no: string | null;
   created_at: string;
   updated_at: string | null;
+  student?: Student | null;
 };
 
 export type StudentFee = {
@@ -34,45 +35,18 @@ export type StudentFee = {
   student_id: string;
   class_id: string | null;
   amount: number;
-  period_type: "bulanan" | "per-sesi";
+  period_type: "bulanan" | "per-sesi" | "paket" | "program"; 
   effective_from: string;
   effective_to: string | null;
   notes: string | null;
   created_at: string;
 };
 
-export type ClassInfo = {
-  id: string;
-  name: string;
-  subject: string;
-  type: "reguler" | "private";
-  price: number;
-  day_of_week: string | null;
-  start_time: string | null;
-  end_time: string | null;
-};
-
-export type GeneratePreviewRow = {
-  student: Student;
-  classes: ClassInfo[];
-  fee: StudentFee | null;
-  periodType: "bulanan" | "per-sesi";
-  sessionsCount: number; // untuk per-sesi
+// Tipe untuk generate tagihan massal
+export type GenerateClassInvoiceParams = {
+  class_id: string;
+  period_label: string; // Contoh: "Paket Desember 2026"
+  due_date: string;
   amount: number;
-  skipReason: string | null; // null = siap di-generate
-};
-
-export type UpdateInvoicePayload = {
-  amount: number;
-  period: string | null;
-  due_date: string | null;
-  discount: number;
-  late_fee: number;
-  notes: string | null;
-};
-
-export type MarkPaidPayload = {
-  payment_date: string;
-  method: string;
-  notes: string | null;
+  skipStudentIds?: string[];
 };

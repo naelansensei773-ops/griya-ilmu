@@ -1,39 +1,117 @@
 // lib/services/registrationService.ts
 import { createClient } from "@/lib/supabase/client";
-import type { RegistrationFormPayload } from "@/lib/types/class";
 
 const supabase = createClient();
 
-export async function submitRegistration(payload: RegistrationFormPayload): Promise<string> {
-  // 1. insert ke registrations
-  const { data: reg, error } = await supabase
+export type RegistrationPayload = {
+  student_name: string;
+  parent_name: string;
+  phone: string;
+  class_id: string;
+  notes: string | null;
+};
+
+export async function submitRegistration(payload: RegistrationPayload): Promise<string> {
+  const { data, error } = await supabase
     .from("registrations")
     .insert({
       student_name: payload.student_name,
-      grade_level: payload.grade_level,
       parent_name: payload.parent_name,
       phone: payload.phone,
-      address: payload.address,
+      class_id: payload.class_id,
       notes: payload.notes,
-      registration_type: payload.registration_type,
-      preferred_days: payload.preferred_days,
-      preferred_time: payload.preferred_time,
       status: "pending",
     })
     .select("id")
     .single();
+  
   if (error) throw error;
+  return data.id;
+}
 
-  // 2. insert registration_classes (many-to-many)
-  if (payload.classes.length > 0) {
-    const rows = payload.classes.map((c) => ({
-      registration_id: reg.id,
-      class_id: c.class_id,
-      notes: c.notes ?? null,
-    }));
-    const { error: errClasses } = await supabase.from("registration_classes").insert(rows);
-    if (errClasses) throw errClasses;
-  }
+export type RegistrationRow = {
+  id: string;
+  student_name: string;
+  parent_name: string;
+  phone: string;
+  class_id: string;
+  notes: string | null;
+  status: "pending" | "dihubungi" | "diterima_selesai";
+  created_at: string;
+  updated_at: string;
+  class?: {
+    id: string;
+    name: string;
+    program?: { name: string };
+  };
+};
 
-  return reg.id as string;
+export async function getRegistrations(): Promise<RegistrationRow[]> {
+  const { data, error } = await supabase
+    .from("registrations")
+    .select(`
+      *,
+      class:classes(id, name, program:programs(name))
+    `)
+    .order("created_at", { ascending: false });
+  
+  if (error) throw error;
+  return (data ?? []) as unknown as RegistrationRow[];
+}
+
+export async function updateRegistrationStatus(
+  id: string, 
+  status: "dihubungi"
+): Promise<void> {
+  const { error } = await supabase
+    .from("registrations")
+    .update({ status, contacted_at: new Date().toISOString() })
+    .eq("id", id);
+  if (error) throw error;
+}
+
+/** 
+ * Terima siswa: 
+ * 1. Buat data di tabel students
+ * 2. Daftarkan ke class_students
+ * 3. Ubah status pendaftaran
+ */
+export async function acceptRegistration(row: RegistrationRow): Promise<void> {
+  // 1. Insert ke tabel students
+  const { data: student, error: errStudent } = await supabase
+    .from("students")
+    .insert({
+      name: row.student_name,
+      parent_name: row.parent_name,
+      parent_phone: row.phone,
+      status: "aktif",
+      grade_level: null,
+    })
+    .select("id")
+    .single();
+  
+  if (errStudent) throw new Error("Gagal membuat data siswa: " + errStudent.message);
+
+  // 2. Daftarkan ke kelas
+  const { error: errClass } = await supabase
+    .from("class_students")
+    .insert({
+      class_id: row.class_id,
+      student_id: student.id,
+    });
+  
+  if (errClass) throw new Error("Gagal mendaftarkan ke kelas: " + errClass.message);
+
+  // 3. Update status pendaftaran
+  const { error: errReg } = await supabase
+    .from("registrations")
+    .update({ status: "diterima_selesai", accepted_at: new Date().toISOString() })
+    .eq("id", row.id);
+  
+  if (errReg) throw errReg;
+}
+
+export async function deleteRegistration(id: string): Promise<void> {
+  const { error } = await supabase.from("registrations").delete().eq("id", id);
+  if (error) throw error;
 }

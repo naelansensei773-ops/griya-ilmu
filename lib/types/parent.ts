@@ -7,13 +7,21 @@ export type ParentChild = {
   parent_name: string | null;
   parent_phone: string | null;
   status: string | null;
-  classes: { id: string; name: string; subject: string | null; day_of_week: string | null; start_time: string | null; end_time: string | null }[];
+  classes: {
+    id: string;
+    name: string;
+    mapel: string | null;
+    jenjang: string | null;
+    tingkat: string | null;
+    schedule_type: string;
+    program?: { name: string } | null;
+  }[];
 };
 
 export type ParentSession = {
   user_id: string;
   email: string;
-  phone: string; // normalized 62xxx
+  phone: string;
   name: string | null;
 };
 

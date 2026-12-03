@@ -5,11 +5,6 @@ import { normalizePhone, phoneToDummyEmail, defaultParentPassword } from "@/lib/
 
 const supabase = createClient();
 
-/**
- * Login ortu via nomor WA.
- * - Coba signIn dulu.
- * - Jika gagal & password == default (griya + 4 digit), coba signUp sekali.
- */
 export async function loginParent(rawPhone: string, password: string): Promise<ParentSession> {
   const phone = normalizePhone(rawPhone);
   if (phone.length < 10) throw new Error("Nomor WA tidak valid");
@@ -33,7 +28,6 @@ export async function loginParent(rawPhone: string, password: string): Promise<P
       if (signUp.data.session && signUp.data.user) {
         userId = signUp.data.user.id;
       } else {
-        // signUp tanpa session — coba signIn ulang
         const retry = await supabase.auth.signInWithPassword({ email, password });
         if (retry.error || !retry.data.user) {
           throw new Error("Login gagal. Hubungi admin.");
@@ -79,9 +73,6 @@ export async function changeParentPassword(newPassword: string): Promise<void> {
   if (error) throw error;
 }
 
-/**
- * Ambil semua anak berdasarkan parent_phone = nomor ortu (normalized).
- */
 export async function getMyChildren(phone: string): Promise<ParentChild[]> {
   const normalized = normalizePhone(phone);
   const variants = Array.from(new Set([normalized, "0" + normalized.slice(2)]));
@@ -90,20 +81,33 @@ export async function getMyChildren(phone: string): Promise<ParentChild[]> {
     .from("students")
     .select("id, name, grade_level, parent_name, parent_phone, status")
     .in("parent_phone", variants);
+  
   if (error) throw error;
   if (!students?.length) return [];
 
   const ids = students.map((s) => s.id);
+  
   const { data: cs } = await supabase
     .from("class_students")
-    .select("student_id, classes:classes(id, name, subject, day_of_week, start_time, end_time)")
+    .select(`
+      student_id, 
+      classes(
+        id, 
+        name, 
+        mapel, 
+        jenjang,
+        tingkat,
+        schedule_type,
+        program:programs(name)
+      )
+    `)
     .in("student_id", ids);
 
   return students.map((s) => ({
     ...s,
     classes: (cs ?? [])
       .filter((r) => r.student_id === s.id)
-      .map((r) => r.classes as unknown as ParentChild["classes"][number])
+      .map((r) => r.classes as any)
       .filter(Boolean),
   }));
 }
