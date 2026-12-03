@@ -5,7 +5,7 @@ import { Search, Plus, FileText, CheckCircle2, AlertCircle, Eye, Edit, Trash2, S
 import { toast } from "sonner";
 
 // Services & Types
-import { fetchPayments, fetchStudents } from "@/lib/services/paymentService";
+import { fetchPayments, fetchStudents, deletePayment } from "@/lib/services/paymentService";
 import { fmtRupiah, fmtPeriod } from "@/lib/payments";
 import type { Payment, PaymentFilter, Student } from "@/lib/types/payment";
 
@@ -33,7 +33,7 @@ export default function AdminPaymentsPage() {
   
   // Modal States
   const [isGenerateOpen, setIsGenerateOpen] = useState(false);
-  const [isManualOpen, setIsManualOpen] = useState(false); // <-- BARU: State Modal Manual
+  const [isManualOpen, setIsManualOpen] = useState(false);
   const [isUpdateOpen, setIsUpdateOpen] = useState(false);
   const [isMarkPaidOpen, setIsMarkPaidOpen] = useState(false);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
@@ -60,7 +60,7 @@ export default function AdminPaymentsPage() {
 
   useEffect(() => {
     loadData();
-  }, [filter.status]); // Reload saat tab berubah
+  }, [filter.status]);
 
   // Handlers
   const handleUpdateClick = (p: Payment) => {
@@ -78,12 +78,23 @@ export default function AdminPaymentsPage() {
     setIsDetailOpen(true);
   };
 
+  const handleDelete = async (id: string) => {
+    if (!confirm("Yakin ingin menghapus tagihan ini? Tindakan ini tidak dapat dibatalkan.")) return;
+    try {
+      await deletePayment(id);
+      toast.success("Tagihan berhasil dihapus");
+      loadData();
+    } catch (err: any) {
+      toast.error("Gagal menghapus: " + (err.message ?? "Unknown"));
+    }
+  };
+
   const handleSuccess = () => {
     loadData();
     setIsUpdateOpen(false);
     setIsMarkPaidOpen(false);
     setIsGenerateOpen(false);
-    setIsManualOpen(false); // <-- BARU: Reset state modal manual
+    setIsManualOpen(false);
     setSelectedPayment(null);
   };
 
@@ -109,7 +120,6 @@ export default function AdminPaymentsPage() {
         
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-3">
-          {/* <-- BARU: Tombol Input Manual */}
           <button
             onClick={() => setIsManualOpen(true)}
             className="px-4 py-2.5 rounded-xl bg-emerald-100 text-emerald-700 hover:bg-emerald-200 text-sm font-semibold flex items-center gap-2 transition"
@@ -202,6 +212,7 @@ export default function AdminPaymentsPage() {
                         >
                           <Eye size={16} />
                         </button>
+                        
                         {p.status === "tagihan" && (
                           <>
                             <button
@@ -220,6 +231,15 @@ export default function AdminPaymentsPage() {
                             </button>
                           </>
                         )}
+                        
+                        {/* TOMBOL HAPUS BARU */}
+                        <button
+                          onClick={() => handleDelete(p.id)}
+                          className="p-2 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition"
+                          title="Hapus Tagihan"
+                        >
+                          <Trash2 size={16} />
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -240,7 +260,6 @@ export default function AdminPaymentsPage() {
         onSuccess={handleSuccess}
       />
 
-      {/* <-- BARU: Modal Input Manual */}
       <ManualInvoiceModal
         open={isManualOpen}
         onClose={() => setIsManualOpen(false)}
@@ -271,7 +290,6 @@ export default function AdminPaymentsPage() {
         />
       )}
 
-      {/* Contoh render InvoicePDF tersembunyi untuk keperluan print (opsional, disesuaikan dengan kebutuhan) */}
       {detailPayment && detailPayment.status !== "batal" && (
         <div className="hidden">
           <InvoicePDF

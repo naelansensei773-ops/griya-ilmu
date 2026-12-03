@@ -398,3 +398,15 @@ export async function deleteStudentFee(id: string) {
   
   if (error) throw error;
 }
+
+// ==========================================
+// 6. DELETE PAYMENT
+// ==========================================
+export async function deletePayment(id: string) {
+  const { error } = await supabase
+    .from("payments")
+    .delete()
+    .eq("id", id);
+  
+  if (error) throw error;
+}
