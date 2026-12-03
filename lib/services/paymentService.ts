@@ -56,7 +56,7 @@ export async function fetchStudentFees(studentId?: string) {
 }
 
 // ==========================================
-// 2. UPDATE & STATUS HELPERS (DITAMBAHKAN)
+// 2. UPDATE & STATUS HELPERS
 // ==========================================
 export async function updateInvoice(id: string, payload: UpdateInvoicePayload) {
   const { error } = await supabase
@@ -365,4 +365,36 @@ export async function createManualInvoice(payload: {
 
   if (error) throw error;
   return data;
+}
+
+// ==========================================
+// 5. STUDENT FEE MANAGEMENT (BARU DITAMBAHKAN)
+// ==========================================
+export async function upsertStudentFee(payload: {
+  id?: string;
+  student_id: string;
+  class_id: string | null;
+  amount: number;
+  period_type: "bulanan" | "per-sesi";
+  effective_from: string;
+  effective_to: string | null;
+  notes?: string | null;
+}) {
+  const { data, error } = await supabase
+    .from("student_fees")
+    .upsert(payload)
+    .select()
+    .single();
+  
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteStudentFee(id: string) {
+  const { error } = await supabase
+    .from("student_fees")
+    .delete()
+    .eq("id", id);
+  
+  if (error) throw error;
 }
