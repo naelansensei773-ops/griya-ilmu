@@ -1,6 +1,7 @@
 // lib/types/payment.ts
 
 export type PaymentStatus = "tagihan" | "lunas" | "batal";
+export type PeriodType = "bulanan" | "per-sesi";
 
 export type Student = {
   id: string;
@@ -18,7 +19,7 @@ export type Payment = {
   discount: number | null;
   late_fee: number | null;
   payment_date: string;
-  period: string | null; // Sekarang kita pakai ini untuk keterangan (misal: "Paket 10 Sesi - Des 2026")
+  period: string | null;
   method: string | null;
   notes: string | null;
   status: PaymentStatus | null;
@@ -35,18 +36,84 @@ export type StudentFee = {
   student_id: string;
   class_id: string | null;
   amount: number;
-  period_type: "bulanan" | "per-sesi" | "paket" | "program"; 
+  period_type: PeriodType;
   effective_from: string;
   effective_to: string | null;
   notes: string | null;
   created_at: string;
 };
 
-// Tipe untuk generate tagihan massal
+export type PaymentFilter = {
+  status?: PaymentStatus | "semua" | string;
+  search?: string;
+  period?: string;
+};
+
+export type UpdateInvoicePayload = {
+  amount: number;
+  due_date: string | null;
+  period: string | null;
+  discount: number;
+  late_fee: number;
+  notes?: string | null;
+};
+
+export type MarkPaidPayload = {
+  payment_date: string;
+  method: string;
+  notes?: string | null;
+};
+
+export type GenerateInvoiceParams = {
+  month: number;
+  year: number;
+  skipStudentIds?: string[];
+};
+
+/**
+ * Baris preview generate tagihan.
+ *
+ * ⚠️ Field relasi (`student`, `classes`) dan alias (`amount`, `skipReason`,
+ * `periodType`, `sessionsCount`) dibuat **WAJIB + non-null** supaya komponen
+ * yang mengaksesnya tanpa `?.` tetap lolos TypeScript.
+ *
+ * Service WAJIB mengisi semua field ini lewat `completePreviewRow()`.
+ */
+export type GeneratePreviewRow = {
+  // identitas
+  student_id: string;
+  student_name: string;
+  student: Student;                 // wajib, non-null
+  class_id: string | null;
+  class_name: string;
+  classes: { id: string; name: string }[]; // wajib, array
+
+  // tipe & nominal
+  period_type: PeriodType;
+  periodType: PeriodType;           // alias camelCase, wajib
+  base_amount: number;
+  session_count: number | null;
+  sessionsCount: number | null;     // alias camelCase, wajib (boleh null)
+  total_amount: number;
+  amount: number;                   // alias, wajib
+
+  // status
+  already_exists: boolean;
+  reason_skip: string | null;
+  skipReason: string | null;        // alias camelCase, wajib (boleh null)
+  selected: boolean;
+};
+
+export type GenerateResult = {
+  created: number;
+  skipped: number;
+  invoices: { student_id: string; invoice_no: string }[];
+  errors: string[];                 // wajib, array (boleh kosong)
+};
+
+/** Payload untuk generate per kelas (GenerateClassInvoiceModal) */
 export type GenerateClassInvoiceParams = {
   class_id: string;
-  period_label: string; // Contoh: "Paket Desember 2026"
-  due_date: string;
-  amount: number;
-  skipStudentIds?: string[];
+  month: number;
+  year: number;
 };

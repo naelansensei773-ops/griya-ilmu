@@ -23,7 +23,7 @@ export default function AdminPembayaranPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("semua");
-  
+
   const [showGenerate, setShowGenerate] = useState(false);
   const [editingPayment, setEditingPayment] = useState<Payment | null>(null);
   const [payingPayment, setPayingPayment] = useState<Payment | null>(null);
@@ -109,7 +109,7 @@ export default function AdminPembayaranPage() {
                     <span className={`text-[10px] px-2 py-1 rounded-full font-bold uppercase ${STATUS_STYLE[p.status ?? "tagihan"]}`}>{p.status}</span>
                   </td>
                   <td className="p-4">
-                    <div className="flex justify-end gap-1.5">
+                    <div className="flex justify-end gap-1.5 items-center">
                       <button onClick={() => setDetailPayment(p)} className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600" title="Detail">👁️</button>
                       {p.status === "tagihan" && (
                         <>
@@ -117,7 +117,18 @@ export default function AdminPembayaranPage() {
                           <button onClick={() => setPayingPayment(p)} className="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-semibold hover:bg-emerald-200">Lunas</button>
                         </>
                       )}
-                      <InvoicePDF payment={{ ...p, amount: p.amount, student: p.student }} />
+                      <InvoicePDF
+                        invoiceNo={p.invoice_no ?? "-"}
+                        date={formatDate(p.created_at)}
+                        studentName={p.student?.name ?? "-"}
+                        parentName={p.student?.parent_name ?? ""}
+                        period={p.period ?? ""}
+                        amount={p.amount}
+                        method={p.method ?? ""}
+                        status={p.status === "lunas" ? "lunas" : "tagihan"}
+                        dueDate={p.due_date ? formatDate(p.due_date) : undefined}
+                        notes={p.notes ?? undefined}
+                      />
                     </div>
                   </td>
                 </tr>
@@ -129,8 +140,21 @@ export default function AdminPembayaranPage() {
 
       <GenerateClassInvoiceModal open={showGenerate} onClose={() => setShowGenerate(false)} onSuccess={load} />
       {editingPayment && <UpdateInvoiceModal payment={editingPayment} onClose={() => setEditingPayment(null)} onSuccess={load} />}
-      {payingPayment && <MarkPaidModal payment={payingPayment} onClose={() => setPayingPayment(null)} onSuccess={load} />}
-      {detailPayment && <PaymentDetailDrawer payment={detailPayment} onClose={() => setDetailPayment(null)} />}
+      {payingPayment && (
+        <MarkPaidModal
+          payment={payingPayment}
+          studentName={payingPayment.student?.name ?? "-"}
+          onClose={() => setPayingPayment(null)}
+          onSuccess={load}
+        />
+      )}
+      {detailPayment && (
+        <PaymentDetailDrawer
+          payment={detailPayment}
+          student={detailPayment.student ?? null}
+          onClose={() => setDetailPayment(null)}
+        />
+      )}
     </div>
   );
 }
